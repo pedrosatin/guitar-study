@@ -48,10 +48,6 @@
       }
     }
     addLink('Diário de prática', new URL('#history', root).href, false);
-    const note = document.createElement('p');
-    note.className = 'nav-note';
-    note.textContent = 'No seu tempo. Uma prática de cada vez.';
-    links.append(note);
     const brand = nav.querySelector('.study-brand');
     const desktop = matchMedia('(min-width: 1200px)');
     const menuLinks = [...links.querySelectorAll('a')];

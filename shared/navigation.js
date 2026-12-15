@@ -76,11 +76,16 @@
         first.focus();
       }
     });
+    const sameDocument = (left, right) => {
+      const normalize = pathname => pathname.replace(/\/index\.html$/i, '/');
+      return left.origin === right.origin && normalize(left.pathname) === normalize(right.pathname);
+    };
     nav.addEventListener('keydown', event => {
       if (!isOpen()) return;
       if (event.key === 'Escape') {
         event.preventDefault();
         closeMenu();
+        return;
       }
       if (event.key !== 'Tab') return;
       if (event.shiftKey && document.activeElement === brand) {
@@ -102,7 +107,9 @@
       const link = event.target.closest('a');
       if (!link || !isOpen() || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       closeMenu();
-      if (link.hash && link.pathname === location.pathname) document.getElementById(link.hash.slice(1))?.focus();
+      if (link.hash && sameDocument(new URL(link.href), location)) {
+        document.getElementById(link.hash.slice(1))?.focus();
+      }
     });
     desktop.addEventListener('change', () => {
       if (!desktop.matches && links.contains(document.activeElement)) toggle.focus();

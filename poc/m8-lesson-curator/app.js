@@ -21,7 +21,7 @@
   function renderSession() {
     const allocations = {5:[1,3,1],10:[2,6,2],20:[3,14,3]}[plan.minutes];
     document.getElementById("session-minutes").value = plan.minutes;
-    document.getElementById("session-outline").textContent = `${allocations[0]} min para preparar a posição e revisar a instrução; ${allocations[1]} min para repetir um exercício da aula; ${allocations[2]} min para conferir os objetivos e anotar o próximo passo. Afine antes de praticar se precisar.`;
+    document.getElementById("session-outline").textContent = `${allocations[0]} min para preparar; ${allocations[1]} min para repetir o exercício; ${allocations[2]} min para conferir os objetivos. Afine antes se precisar.`;
   }
   function resumeLesson() {
     return lessons.find(l => l.id === plan.last && !isComplete(l.id)) || lessons.find(l => !isComplete(l.id)) || lessons[0];
@@ -71,7 +71,7 @@
     const next = resumeLesson();
     const allDone = lessons.every(l => isComplete(l.id));
     document.getElementById("continue-lesson").textContent = allDone ? "Revisar aula 1" : `Continuar aula ${lessons.indexOf(next) + 1}: ${next.title}`;
-    document.getElementById("next-guidance").textContent = allDone ? "Você concluiu as cinco aulas pela sua autoavaliação. Escolha uma para revisar ou pratique a troca que anotou como difícil. Repetir ajuda a conferir se o movimento continua confortável." : "Retome a última aula incompleta que abriu. Para avançar, confira os objetivos dentro dela. Uma dificuldade é motivo para repetir o exercício com calma.";
+    document.getElementById("next-guidance").textContent = allDone ? "Você concluiu as cinco aulas. Escolha uma para revisar ou pratique a troca que anotou como difícil." : "Retome a última aula incompleta. Confira os objetivos dentro dela para avançar.";
     document.querySelectorAll("#cards .card").forEach(card => {
       const lesson = lessons.find(item => item.id === card.dataset.id);
       const pending = lesson.prerequisites.filter(id => !isComplete(id));
@@ -109,7 +109,7 @@
     document.getElementById("m-title").textContent =
       `Lição ${idx + 1}: ${lesson.title}`;
     document.getElementById("m-meta").textContent =
-      `Tempo sugerido: ${lesson.duration_minutes} min, em uma ou mais sessões`;
+      `Tempo sugerido: ${lesson.duration_minutes} min`;
 
     const body = document.getElementById("m-body");
     body.innerHTML = "";
@@ -388,7 +388,7 @@
     const done = isComplete(currentLesson.id);
     const btn = document.getElementById("m-complete");
     btn.disabled = !done && !checks.every(check => check.checked);
-    document.getElementById("completion-status").textContent = done ? "Aula concluída pela sua autoavaliação. Feche para continuar o plano ou desfaça para revisar os objetivos." : `${checks.filter(check => check.checked).length} de ${checks.length} objetivos conferidos. Repita os que ainda faltam, no seu ritmo.`;
+    document.getElementById("completion-status").textContent = done ? "Aula concluída. Feche para continuar ou desfaça para revisar." : `${checks.filter(check => check.checked).length} de ${checks.length} objetivos conferidos.`;
     btn.textContent = done ? "Desfazer conclusão" : btn.disabled ? "Confira os objetivos" : "Concluir aula";
   }
 

@@ -1,7 +1,6 @@
 /* Dashboard: a clear starting activity, daily record, then the library. */
 .study-home .intro { max-width: 760px; margin-bottom: 32px; }
-.study-home .intro h1 { margin: 12px 0 16px; }
-.study-home .intro p { max-width: 60ch; }
+.study-home .intro h1 { margin: 0 0 16px; }
 .study-home .dashboard { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 24px; margin-bottom: 48px; }
 .study-home .panel { padding: 24px; border: 1px solid var(--study-border); border-radius: var(--study-radius); background: var(--study-panel); min-width: 0; }
 .study-home .dashboard .panel:first-child { border-top: 3px solid var(--study-accent); }

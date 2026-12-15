@@ -8,7 +8,7 @@
       <form class="study-log"><label>Minutos praticados<input name="minutes" type="number" min="1" max="180" step="1" required value="${current.time}"></label>
       <label>O que melhorar no próximo treino?<textarea name="note" rows="2" maxlength="500" placeholder="Ex.: trocar de Em para Am sem parar"></textarea></label>
       <button type="submit">Salvar prática</button></form>
-      <p role="status" class="study-save-status"></p><p class="muted">Registre o tempo que você realmente praticou. Seus registros ficam neste navegador.</p>`);
+      <p role="status" class="study-save-status"></p><p class="muted">Os registros ficam neste navegador.</p>`);
     aside.querySelector('.study-task').textContent = current.task;
     aside.querySelector('form').addEventListener('submit', event => {
       event.preventDefault();

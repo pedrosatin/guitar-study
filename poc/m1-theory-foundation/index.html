@@ -16,7 +16,13 @@
 <link rel="stylesheet" href="../../shared/study.css">
 </head>
 <body class="study-app study-module" data-module="m1">
-  <main class="study-content ">
+  <a class="study-skip" href="#study-content">Pular para o exercício</a>
+  <nav class="study-shell study-navigation" aria-label="Módulos de estudo">
+    <a class="study-brand" href="../../" aria-label="Violão / Meu estudo"><span class="brand-symbol" aria-hidden="true">v.</span><span>Violão<span class="brand-caption">Meu espaço de estudo</span></span></a>
+    <button class="study-menu-toggle" type="button" aria-controls="study-navigation-links" aria-expanded="false" disabled>Menu</button>
+    <div id="study-navigation-links" class="study-links" hidden></div>
+  </nav>
+  <main id="study-content" tabindex="-1" class="study-content ">
 <header class="page-heading">
     <h1>Seu primeiro som no violão</h1>
     <p>Fundamentos · Reserve cerca de 10 minutos e avance no seu ritmo.</p>
@@ -30,20 +36,63 @@
       </nav>
     </section>
 
-    <section id="sec-06" aria-label="Preparação" class="study-half"><p>Carregando orientação para segurar o violão…</p></section>
+    <section id="sec-06" aria-label="Preparação" class="study-half">
+      <h2>1. Prepare-se para tocar</h2>
+      <p class="objetivo">Sente-se com o violão e deixe as duas mãos livres para tocar.</p>
+      <ul class="itens">
+        <li><strong class="parte">Sente-se e apoie o instrumento</strong><span class="descricao">. Use uma cadeira firme, de preferência sem braços. Apoie os pés e acomode a curva do corpo do violão sobre uma coxa. Deixe o braço do instrumento um pouco elevado e os ombros relaxados.</span></li>
+        <li><strong class="parte">Qual mão faz o quê?</strong><span class="descricao">. Na posição destra, a mão direita toca as cordas sobre o corpo e a esquerda pressiona as casas. Na posição canhota, essas funções se invertem e o violão precisa estar preparado para essa posição. Aqui vamos dizer &quot;mão que toca&quot; e &quot;mão que pressiona&quot;.</span></li>
+        <li><strong class="parte">Mão que toca</strong><span class="descricao">. Apoie o antebraço de leve sobre a borda do corpo do violão. Deixe a mão alcançar as cordas perto da boca. Comece com movimentos pequenos, sem prender o ombro.</span></li>
+        <li><strong class="parte">Mão que pressiona</strong><span class="descricao">. Apoie o polegar atrás do braço. Curve os outros dedos para encostar a ponta na corda escolhida. Na primeira casa, pressione perto do primeiro traste, do lado da pestana, deixando a barrinha de metal livre.</span></li>
+        <li><strong class="parte">Antes de continuar</strong><span class="descricao">. Confira se o violão está apoiado sem depender de apertar o braço com a mão. Se a posição incomodar, solte as mãos e ajuste o apoio antes de tentar de novo.</span></li>
+      </ul>
+    </section>
 
     <section id="sec-diagrama">
       <h2>2. Conheça o violão</h2>
       <p>Encontre o corpo, o braço e as cordas no seu instrumento. Neste desenho, você vê o violão de frente, com a cabeça à esquerda.</p>
-      <p class="objetivo">Selecione uma parte no desenho ou nos botões para saber o que ela faz. No teclado, use Tab e Enter.</p>
-      <div class="diagram-wrap" id="diagram"><p>Carregando desenho…</p></div>
+      <p class="objetivo">Selecione uma parte no desenho ou nos botões para saber o que ela faz. No teclado, use Tab e Enter nos botões.</p>
+      <div class="diagram-wrap" id="diagram">
+        <div class="diagram-stage"><p>Carregando desenho…</p></div>
+        <div class="diagram-controls" role="group" aria-label="Escolher parte do violão">
+          <button type="button" aria-pressed="false" disabled>Corpo</button>
+          <button type="button" aria-pressed="false" disabled>Boca</button>
+          <button type="button" aria-pressed="false" disabled>Cabeça / Tarraxas</button>
+          <button type="button" aria-pressed="false" disabled>Braço</button>
+          <button type="button" aria-pressed="false" disabled>Trastes</button>
+          <button type="button" aria-pressed="false" disabled>Cavalete</button>
+          <button type="button" aria-pressed="false" disabled>Pestana</button>
+        </div>
+      </div>
       <div class="diagram-tip" id="diagram-tip" aria-live="polite">
         <span class="placeholder">Comece selecionando Braço.</span>
       </div>
       <details><summary>Consultar todas as partes por escrito</summary><div id="sec-01"></div></details>
     </section>
 
-    <section id="sec-04"><p>Carregando cordas e sons…</p></section>
+    <section id="sec-04">
+      <h2>3. Encontre e ouça as cordas</h2>
+      <p class="objetivo">Corda solta é aquela que você toca sem apertar nenhuma casa. A numeração começa na corda mais fina, a 1ª, e termina na mais grossa, a 6ª. Na afinação padrão, as duas se chamam Mi: a fina tem som agudo e a grossa tem som grave. Localize as duas no seu violão antes de seguir a tabela.</p>
+      <table class="cordas-table">
+        <caption>Afinação padrão, da corda mais grossa à mais fina</caption>
+        <thead><tr><th scope="col">Corda</th><th scope="col">Nome</th><th scope="col">Som</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">6ª · mais grossa</th><td>Mi grave</td><td><button type="button" data-frequency="82.41" data-sound="6ª corda, Mi grave" aria-label="Ouvir corda Mi grave">Ouvir</button></td></tr>
+          <tr><th scope="row">5ª</th><td>Lá</td><td><button type="button" data-frequency="110.0" data-sound="5ª corda, Lá" aria-label="Ouvir corda Lá">Ouvir</button></td></tr>
+          <tr><th scope="row">4ª</th><td>Ré</td><td><button type="button" data-frequency="146.83" data-sound="4ª corda, Ré" aria-label="Ouvir corda Ré">Ouvir</button></td></tr>
+          <tr><th scope="row">3ª</th><td>Sol</td><td><button type="button" data-frequency="196.0" data-sound="3ª corda, Sol" aria-label="Ouvir corda Sol">Ouvir</button></td></tr>
+          <tr><th scope="row">2ª</th><td>Si</td><td><button type="button" data-frequency="246.94" data-sound="2ª corda, Si" aria-label="Ouvir corda Si">Ouvir</button></td></tr>
+          <tr><th scope="row">1ª · mais fina</th><td>Mi agudo</td><td><button type="button" data-frequency="329.63" data-sound="1ª corda, Mi agudo" aria-label="Ouvir corda Mi agudo">Ouvir</button></td></tr>
+        </tbody>
+      </table>
+      <p>Ouvir toca uma referência eletrônica por um segundo. O timbre, a característica do som, é diferente do violão. Escute a diferença entre grave, som mais grosso, e agudo, som mais fino. Os dois Mi têm o mesmo nome e alturas diferentes.</p>
+      <p id="audio-status" role="status">Selecione Ouvir para escutar uma corda. Ajuste o volume do aparelho se precisar.</p>
+      <details>
+        <summary>O que significam E2, E4 e Hz no afinador?</summary>
+        <p>As letras representam notas: E é Mi, A é Lá, D é Ré, G é Sol e B é Si. O número indica a região de altura, chamada oitava: E4 é mais agudo que E2. Hz mede quantas vibrações ocorrem por segundo. Você pode consultar esses valores depois.</p>
+        <p>6ª corda: E2, 82.41 Hz; 5ª corda: A2, 110.00 Hz; 4ª corda: D3, 146.83 Hz; 3ª corda: G3, 196.00 Hz; 2ª corda: B3, 246.94 Hz; 1ª corda: E4, 329.63 Hz.</p>
+      </details>
+    </section>
 
     <section id="first-practice" aria-labelledby="practice-title">
       <h2 id="practice-title">4. Toque seu primeiro som</h2>
@@ -98,6 +147,10 @@
   </main>
 
   <footer>Pratique devagar e compare cada tentativa com a anterior.</footer>
+  <aside class="study-shell" aria-label="Diário de prática">
+    <details><summary>Registrar minha prática</summary></details>
+  </aside>
+
 
   <script src="app.js"></script>
 </body>

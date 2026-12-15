@@ -153,6 +153,20 @@ async function tabTo(page, selector) {
       if (width < 1200) {
         await tabTo(page, '.study-menu-toggle');
         await page.keyboard.press('Enter');
+        const focused = selector => page.locator(selector).evaluate(el => el === document.activeElement);
+        assert.equal(await focused('.study-links a:first-child'), true);
+        await page.keyboard.press('Shift+Tab');
+        assert.equal(await focused('.study-menu-toggle'), true);
+        await page.keyboard.press('Shift+Tab');
+        assert.equal(await focused('.study-brand'), true);
+        await page.keyboard.press('Shift+Tab');
+        assert.equal(await focused('.study-links a:last-of-type'), true);
+        await page.keyboard.press('Tab');
+        assert.equal(await focused('.study-brand'), true);
+        await page.keyboard.press('Escape');
+        assert.equal(await focused('.study-menu-toggle'), true);
+        assert.equal(await page.locator('.study-links').isVisible(), false);
+        await page.keyboard.press('Enter');
       }
       await tabTo(page, '.study-links a[href$="#history"]');
       await page.keyboard.press('Enter');

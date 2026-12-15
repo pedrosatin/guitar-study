@@ -2,12 +2,10 @@
   'use strict';
   const study = window.GuitarStudy;
   const modules = window.STUDY_MODULES;
-  const moduleList = document.getElementById('module-list');
-  modules.forEach((module, index) => {
-    const article = document.createElement('article'); article.className = 'module';
-    article.innerHTML = `<span class="module-number">${String(index + 1).padStart(2, '0')}</span><div><span class="tag">${module.category}</span><h3><a href="poc/${module.path}/">${module.title}</a></h3><p>${module.description}</p></div>`;
-    moduleList.append(article);
-  });
+  const list = document.getElementById('session-list');
+  const empty = list.firstElementChild;
+  const exportButton = document.getElementById('export');
+
   function render() {
     const state = study.getState();
     const today = study.dayKey(new Date());
@@ -19,9 +17,9 @@
     const start = new Date(); start.setHours(0, 0, 0, 0); start.setDate(start.getDate() - 6);
     const recent = state.sessions.filter(s => new Date(s.date) >= start && new Date(s.date) <= new Date());
     document.getElementById('week-total').textContent = `Últimos 7 dias: ${recent.reduce((sum, s) => sum + s.minutes, 0)} min em ${new Set(recent.map(s => study.dayKey(s.date))).size} dias de prática.`;
-    const list = document.getElementById('session-list'); list.replaceChildren();
-    if (!state.sessions.length) { const empty = document.createElement('p'); empty.textContent = 'Seu primeiro treino ainda não foi registrado. Escolha um módulo acima para começar.'; list.append(empty); }
-    state.sessions.slice(-20).reverse().forEach(session => {
+    list.replaceChildren();
+    if (!state.sessions.length) list.append(empty);
+    state.sessions.slice(-20).reverse().forEach((session, index) => {
       const row = document.createElement('article'); row.className = 'session';
       const text = document.createElement('div');
       const title = document.createElement('strong'); title.textContent = `${modules.find(m => m.id === session.moduleId).title} · ${session.minutes} min`;
@@ -32,11 +30,13 @@
       remove.addEventListener('click', () => {
         const saved = study.removeSession(session.id); render();
         document.getElementById('history-status').textContent = saved ? 'Registro excluído.' : 'Exclusão temporária. O navegador bloqueou o armazenamento.';
-        document.getElementById('export').focus();
+        const buttons = list.querySelectorAll('button');
+        const next = buttons[index] || buttons[index - 1] || document.getElementById('history');
+        next.focus();
       });
       row.append(text, remove); list.append(row);
     });
-    document.getElementById('export').disabled = !state.sessions.length;
+    exportButton.disabled = !state.sessions.length;
     if (!study.isStorageAvailable()) document.getElementById('goal-status').textContent = 'O armazenamento está indisponível. Os registros desta página serão perdidos ao sair.';
   }
   document.getElementById('goal-form').addEventListener('submit', event => {
@@ -45,7 +45,7 @@
     render();
     document.getElementById('goal-status').textContent = saved ? 'Meta diária salva.' : 'Não foi possível salvar a meta neste navegador.';
   });
-  document.getElementById('export').addEventListener('click', () => {
+  exportButton.addEventListener('click', () => {
     const blob = new Blob([JSON.stringify(study.getState(), null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob); const link = document.createElement('a');
     link.href = url; link.download = 'meu-estudo-de-violao.json'; link.click();

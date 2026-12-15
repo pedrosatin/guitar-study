@@ -2,14 +2,13 @@
 (function () {
   'use strict';
   window.mountPracticeLog = function (current) {
-    const aside = document.createElement('aside');
-    aside.className = 'study-shell';
-    aside.setAttribute('aria-label', 'Diário de prática');
-    aside.innerHTML = `<details><summary>Registrar minha prática</summary><p class="study-task"></p>
+    const aside = document.querySelector('aside.study-shell');
+    const details = aside.querySelector('details');
+    details.insertAdjacentHTML('beforeend', `<p class="study-task"></p>
       <form class="study-log"><label>Minutos praticados<input name="minutes" type="number" min="1" max="180" step="1" required value="${current.time}"></label>
       <label>O que melhorar no próximo treino?<textarea name="note" rows="2" maxlength="500" placeholder="Ex.: trocar de Em para Am sem parar"></textarea></label>
       <button type="submit">Salvar prática</button></form>
-      <p role="status" class="study-save-status"></p><p class="muted">Registre o tempo que você realmente praticou. Seus registros ficam neste navegador.</p></details>`;
+      <p role="status" class="study-save-status"></p><p class="muted">Registre o tempo que você realmente praticou. Seus registros ficam neste navegador.</p>`);
     aside.querySelector('.study-task').textContent = current.task;
     aside.querySelector('form').addEventListener('submit', event => {
       event.preventDefault();
@@ -21,7 +20,5 @@
         form.elements.note.value = '';
       } catch (error) { status.textContent = error.message; }
     });
-    document.body.append(aside);
-
   };
 })();

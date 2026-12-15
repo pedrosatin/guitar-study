@@ -1,7 +1,7 @@
 /* Shared typography, inputs, panels and feedback. Exercise graphics stay local. */
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
-html { scroll-padding-top: 24px; background: var(--study-bg); }
+html { scrollbar-gutter: stable; scroll-padding-top: 24px; background: var(--study-bg); }
 body.study-app {
   margin: 0;
   background: var(--study-bg);
@@ -82,8 +82,10 @@ body.study-app {
 .study-shell .study-log :is(input, textarea) { display: block; width: 100%; margin-top: 8px; }
 .study-shell details { border: 0; margin: 0; }
 .study-shell .study-task { color: var(--study-muted); }
+.study-shell .study-save-status { min-block-size: 2lh; }
 @media (max-width: 700px) {
   .study-shell .study-log { grid-template-columns: 1fr; }
+  .study-shell .study-save-status { min-block-size: 3lh; }
   .study-app aside.study-shell { width: calc(100% - 32px); padding: 16px; }
   .study-app :is(.practice-panel, .practice-console, .tuner-console) { padding: 16px; }
 }

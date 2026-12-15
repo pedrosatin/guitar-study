@@ -1,14 +1,12 @@
 (function () {
   "use strict";
 
-  const FILES = [
-    "01-partes",
-    "02-notas",
-    "03-acordes",
-    "04-cordas",
-    "05-dedilhado-batida",
-    "06-postura"
-  ];
+  const references = {
+    "01-partes": "sec-01",
+    "02-notas": "sec-02",
+    "03-acordes": "sec-03",
+    "05-dedilhado-batida": "sec-05"
+  };
 
   let descriptions = {};
   let audioContext = null;
@@ -62,8 +60,8 @@
 
   function renderSection(host, data) {
     host.innerHTML = "";
-    const h2 = document.createElement(["01-partes", "02-notas", "03-acordes", "05-dedilhado-batida"].includes(data.id) ? "h3" : "h2");
-    h2.textContent = data.id === "06-postura" ? "1. Prepare-se para tocar" : data.id === "04-cordas" ? "3. Encontre e ouça as cordas" : data.titulo;
+    const h2 = document.createElement("h3");
+    h2.textContent = data.titulo;
     host.appendChild(h2);
 
     if (data.objetivo) {
@@ -76,47 +74,6 @@
     if (data.id === "01-partes") {
       descriptions = {};
       data.itens.forEach(function (it) { descriptions[it.parte] = it.descricao; });
-    }
-
-    if (data.id === "04-cordas") {
-      const table = document.createElement("table");
-      table.className = "cordas-table";
-      table.innerHTML =
-        "<caption>Afinação padrão, da corda mais grossa à mais fina</caption><thead><tr><th scope=\"col\">Corda</th><th scope=\"col\">Nome</th><th scope=\"col\">Som</th></tr></thead>";
-      const tbody = document.createElement("tbody");
-      data.itens.forEach(function (it) {
-        const tr = document.createElement("tr");
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.textContent = "Ouvir";
-        btn.setAttribute("aria-label", "Ouvir corda " + it.corda);
-        btn.addEventListener("click", function () {
-          playTone(it.frequencia, btn, it.num + "ª corda, " + it.corda);
-        });
-        tr.innerHTML =
-          "<th scope=\"row\">" + it.num + "ª" + (it.num === 6 ? " · mais grossa" : it.num === 1 ? " · mais fina" : "") + "</th>" +
-          "<td>" + it.corda + "</td>" +
-          "<td></td>";
-        tr.lastElementChild.appendChild(btn);
-        tbody.appendChild(tr);
-      });
-      table.appendChild(tbody);
-      host.appendChild(table);
-      const note = document.createElement("p");
-      note.textContent = "Ouvir toca uma referência eletrônica por um segundo. O timbre, a característica do som, é diferente do violão. Escute a diferença entre grave, som mais grosso, e agudo, som mais fino. Os dois Mi têm o mesmo nome e alturas diferentes.";
-      host.append(note);
-      const status = document.createElement("p");
-      status.id = "audio-status"; status.setAttribute("role", "status");
-      status.textContent = "Selecione Ouvir para escutar uma corda. Ajuste o volume do aparelho se precisar.";
-      host.append(status);
-      const details = document.createElement("details");
-      const summary = document.createElement("summary"); summary.textContent = "O que significam E2, E4 e Hz no afinador?";
-      const explanation = document.createElement("p");
-      explanation.textContent = "As letras representam notas: E é Mi, A é Lá, D é Ré, G é Sol e B é Si. O número indica a região de altura, chamada oitava: E4 é mais agudo que E2. Hz mede quantas vibrações ocorrem por segundo. Você pode consultar esses valores depois.";
-      const values = document.createElement("p");
-      values.textContent = data.itens.map(it => `${it.num}ª corda: ${it.nota}, ${it.frequencia.toFixed(2)} Hz`).join("; ") + ".";
-      details.append(summary, explanation, values); host.append(details);
-      return;
     }
 
     const ul = document.createElement("ul");
@@ -138,55 +95,45 @@
   }
 
   async function loadDiagram() {
-    const host = document.getElementById("diagram");
+    const host = document.querySelector(".diagram-stage");
+    const tip = document.getElementById("diagram-tip");
+    const buttons = [...document.querySelectorAll(".diagram-controls button")];
+    let parts = [];
     try {
       const response = await fetch("assets/violao-parts.svg");
       if (!response.ok) throw new Error("Diagrama indisponível");
       host.innerHTML = await response.text();
+      parts = [...host.querySelectorAll(".part")];
     } catch (_) {
       host.textContent = "Não foi possível carregar o diagrama. Recarregue a página ou consulte as partes abaixo.";
-      return;
     }
-    const tip = document.getElementById("diagram-tip");
 
-    const controls = document.createElement("div");
-    controls.className = "diagram-controls";
-    controls.setAttribute("role", "group");
-    controls.setAttribute("aria-label", "Escolher parte do violão");
-    host.querySelectorAll(".part").forEach(function (el) {
-      const button = document.createElement("button");
-      button.type = "button";
-      button.textContent = el.dataset.part;
-      button.setAttribute("aria-pressed", "false");
-      button.addEventListener("click", () => el.dispatchEvent(new Event("click")));
-      controls.append(button);
-      el.setAttribute("tabindex", "0");
-      el.setAttribute("role", "button");
-      el.setAttribute("aria-label", el.dataset.part);
-      el.addEventListener("keydown", event => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); el.dispatchEvent(new Event("click")); } });
-      el.addEventListener("focus", () => el.dispatchEvent(new Event("mouseenter")));
-      el.addEventListener("mouseenter", function () {
-        const partName = el.getAttribute("data-part") || el.querySelector("title").textContent;
-        const desc = descriptions[partName] || partName;
-        tip.innerHTML = '<span class="label">' + partName + "</span>" + desc;
-      });
-      el.addEventListener("click", function () {
-        host.querySelectorAll(".part").forEach(part => part.classList.toggle("selected", part === el));
-        controls.querySelectorAll("button").forEach(control => control.setAttribute("aria-pressed", String(control === button)));
-        const partName = el.getAttribute("data-part") || el.querySelector("title").textContent;
-        const desc = descriptions[partName] || partName;
-        tip.innerHTML = '<span class="label">' + partName + "</span>" + desc;
-      });
+    function describe(name) {
+      const label = document.createElement("span");
+      label.className = "label";
+      label.textContent = name;
+      tip.replaceChildren(label, descriptions[name] || name);
+    }
+
+    function select(name) {
+      parts.forEach(part => part.classList.toggle("selected", part.dataset.part === name));
+      buttons.forEach(button => button.setAttribute("aria-pressed", String(button.textContent === name)));
+      describe(name);
+    }
+
+    buttons.forEach(button => {
+      button.disabled = false;
+      button.addEventListener("click", () => select(button.textContent));
     });
-
-    host.append(controls);
+    parts.forEach(part => {
+      part.addEventListener("mouseenter", () => describe(part.dataset.part));
+      part.addEventListener("click", () => select(part.dataset.part));
+    });
   }
 
   async function loadContent() {
-    await Promise.all(FILES.map(async (id, i) => {
-      const sectionId = "sec-" + String(i + 1).padStart(2, "0");
+    await Promise.all(Object.entries(references).map(async ([id, sectionId]) => {
       const section = document.getElementById(sectionId);
-      if (!section) return;
       let data = null;
       try {
         const res = await fetch("content/" + id + ".json", { cache: "no-store" });
@@ -295,6 +242,9 @@
 
   document.addEventListener("DOMContentLoaded", function () {
     loadContent();
+    document.querySelectorAll("[data-frequency]").forEach(button => {
+      button.addEventListener("click", () => playTone(Number(button.dataset.frequency), button, button.dataset.sound));
+    });
     initQuiz();
     initPractice();
 

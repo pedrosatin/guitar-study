@@ -15,7 +15,13 @@
 <link rel="stylesheet" href="../../shared/study.css">
 </head>
 <body class="study-app study-module" data-module="m3">
-<main class="study-content player-main">
+  <a class="study-skip" href="#study-content">Pular para o exercício</a>
+  <nav class="study-shell study-navigation" aria-label="Módulos de estudo">
+    <a class="study-brand" href="../../" aria-label="Violão / Meu estudo"><span class="brand-symbol" aria-hidden="true">v.</span><span>Violão<span class="brand-caption">Meu espaço de estudo</span></span></a>
+    <button class="study-menu-toggle" type="button" aria-controls="study-navigation-links" aria-expanded="false" disabled>Menu</button>
+    <div id="study-navigation-links" class="study-links" hidden></div>
+  </nav>
+  <main id="study-content" tabindex="-1" class="study-content player-main">
 <header class="page-heading">
 <p class="eyebrow">Cifras e metrônomo · sugestão de 10 minutos</p>
 <h1>Conte os cliques e toque junto</h1>
@@ -95,6 +101,10 @@
 <button id="load-custom" type="button">Carregar cifra</button><p id="custom-status" role="status"></p>
 </details>
 </main>
+  <aside class="study-shell" aria-label="Diário de prática">
+    <details><summary>Registrar minha prática</summary></details>
+  </aside>
+
 <script src="player.js"></script><script src="app.js"></script>
 </body>
 </html>

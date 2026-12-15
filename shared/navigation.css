@@ -1,5 +1,5 @@
 /* A disclosure on compact screens; a persistent rail on desktop. */
-.study-app nav.study-navigation { padding: 16px 24px; background: var(--study-panel); border-bottom: 1px solid var(--study-border); display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+.study-app nav.study-navigation { padding: 16px 24px; background: var(--study-panel); border-bottom: 1px solid var(--study-border); display: flex; align-items: center; gap: 16px; }
 .study-navigation .study-brand { display: flex; gap: 12px; align-items: center; margin-right: auto; color: var(--study-text); text-decoration: none; font-size: 1.2rem; font-weight: 700; line-height: 1.25; }
 .study-navigation .brand-caption { display: block; color: var(--study-muted); font-size: .7rem; font-weight: 400; margin-top: 4px; }
 .study-navigation .brand-symbol { display: grid; place-items: center; width: 40px; height: 44px; background: var(--study-accent); color: var(--study-ink); font: italic 30px var(--study-display); border-radius: 12px 4px 12px 4px; }
@@ -26,6 +26,17 @@
 /* Keep navigation reachable during long lessons and allow short screens to scroll the menu. */
 @media (max-width: 1199px) {
   html { scroll-padding-top: 104px; }
-  .study-app nav.study-navigation { position: sticky; top: 0; z-index: 20; }
-  .study-navigation .study-links { max-height: calc(100dvh - 104px); overflow-y: auto; overscroll-behavior: contain; }
+  .study-app nav.study-navigation { position: sticky; top: 0; z-index: 20; min-height: 104px; }
+  .study-navigation .study-links {
+    position: absolute;
+    inset: 100% 0 auto;
+    max-height: calc(100dvh - 104px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 12px 16px;
+    border-block: 1px solid var(--study-border);
+    background: var(--study-panel);
+    box-shadow: 0 12px 24px rgb(0 0 0 / 35%);
+  }
+  .study-navigation .study-menu-toggle { flex: none; }
 }

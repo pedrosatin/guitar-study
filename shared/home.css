@@ -14,6 +14,11 @@
 .study-home .goal-form input { display: block; width: 100%; margin-top: 8px; }
 .study-home progress { accent-color: var(--study-accent); width: 100%; height: 8px; }
 .study-home #today-total { font-size: 1.25rem; }
+.study-home :is(#today-total, #week-total, .session) { font-variant-numeric: tabular-nums; }
+.study-home #week-total { min-block-size: 2lh; }
+.study-home #goal-status { min-block-size: 1lh; }
+.study-home #history-status:empty { margin: 0; }
+.study-home #session-list { min-block-size: calc(3lh + 48px); margin-block: 24px; }
 .study-home main.study-content > :is(#modules, #history) { border: 0; padding: 0; background: transparent; }
 .study-home .module-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; margin: 24px 0 48px; }
 .study-home .module { border-top: 1px solid var(--study-border); padding: 24px 0; display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 16px; }
@@ -28,5 +33,6 @@
 @media (max-width: 800px) {
   .study-home .dashboard, .study-home .module-grid { grid-template-columns: 1fr; }
   .study-home .panel { padding: 20px 16px; }
+  .study-home #goal-status { min-block-size: 2lh; }
   .study-home .session { flex-direction: column; }
 }

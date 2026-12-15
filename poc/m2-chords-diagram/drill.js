@@ -13,6 +13,7 @@
     const storageNote = document.createElement("p"); storageNote.id = "drill-storage";
     recent.after(storageNote);
     const key = "guitar-study-chord-drills";
+    const pendingKey = "guitar-study-chord-drill-pending";
     let history = [], phase = "idle", timer = null, deadline = 0, activePair = null;
     try {
       const stored = JSON.parse(localStorage.getItem(key) || "[]");
@@ -23,6 +24,47 @@
     countInput.value = "";
     start.textContent = "Preparar e iniciar 1 minuto";
     function pairKey() { return [a.value, b.value].sort().join("/"); }
+    function clearPendingStore() {
+      try { sessionStorage.removeItem(pendingKey); } catch (_) {}
+    }
+    function storePending() {
+      if (!activePair) return;
+      try {
+        sessionStorage.setItem(pendingKey, JSON.stringify({
+          pair: activePair.key,
+          first: activePair.first,
+          second: activePair.second
+        }));
+      } catch (_) {}
+    }
+    function restorePending() {
+      let raw;
+      try { raw = sessionStorage.getItem(pendingKey); } catch (_) { return false; }
+      if (!raw) return false;
+      try {
+        const data = JSON.parse(raw);
+        const names = new Set(Array.from(a.options).map(option => option.value));
+        if (!data || typeof data.pair !== "string" || typeof data.first !== "string" || typeof data.second !== "string") {
+          clearPendingStore();
+          return false;
+        }
+        if (!names.has(data.first) || !names.has(data.second) || [data.first, data.second].sort().join("/") !== data.pair) {
+          clearPendingStore();
+          return false;
+        }
+        a.value = data.first;
+        b.value = data.second;
+        activePair = { key: data.pair, first: data.first, second: data.second };
+        phase = "pending";
+        countInput.value = "";
+        clock.textContent = "0 segundos";
+        status.textContent = `Minuto concluído: ${activePair.first} / ${activePair.second}. Informe as trocas limpas; zero também vale. Salve ou descarte antes de iniciar outro treino.`;
+        return true;
+      } catch (_) {
+        clearPendingStore();
+        return false;
+      }
+    }
     function showHistory() {
       const entries = history.filter(entry => entry.pair === pairKey());
       document.getElementById("drill-best").textContent = entries.length ? `Seu melhor resultado neste par: ${Math.max(...entries.map(entry => entry.count))} trocas por minuto.` : "Ainda não há resultados para este par.";
@@ -46,6 +88,7 @@
     }
     function reset(message) {
       clearInterval(timer); timer = null; activePair = null; phase = "idle";
+      clearPendingStore();
       countInput.value = ""; clock.textContent = "60 segundos";
       controls(); status.textContent = message;
     }
@@ -60,6 +103,7 @@
       clock.textContent = phase === "preparing" ? `Começa em ${seconds} segundos` : `${seconds} segundos`;
       if (phase === "running" && seconds === 0) {
         clearInterval(timer); timer = null; phase = "pending";
+        storePending();
         controls(); countInput.value = "";
         status.textContent = `Minuto concluído: ${activePair.first} / ${activePair.second}. Informe as trocas limpas; zero também vale. Salve ou descarte antes de iniciar outro treino.`;
         countInput.focus();
@@ -112,6 +156,7 @@
     }
     document.addEventListener("visibilitychange", () => { if (document.hidden) cancelActive(); });
     window.addEventListener("pagehide", cancelActive);
+    restorePending();
     controls(); showHistory();
   };
 })();

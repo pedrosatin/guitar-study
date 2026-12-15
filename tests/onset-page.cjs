@@ -52,16 +52,29 @@ const {chromium} = require('playwright');
    return {start(){onState('listening','Microfone pronto.');},stop(){onState('idle','Microfone desligado.');},setSensitivity(){},setNoiseGate(){}};
  }`}));
  await page.reload(); await page.selectOption('#mode','mic'); await click('toggle');
- await click('visual-toggle'); await page.clock.runFor(34000);
+ await click('visual-toggle');
+ await page.clock.runFor(4000);
+ await page.clock.runFor(25000);
+ for (let i = 0; i < 4; i++) {
+   await page.evaluate(() => window.micEmit(performance.now() / 1000));
+   await page.clock.runFor(1000);
+ }
+ await page.clock.runFor(1000);
  assert.equal(await page.locator('#review').isVisible(),true);
+ assert.notEqual(await text('onsetCount'),'0');
+ assert.notEqual(await text('bpm'),'—');
+ const bpmAfterRound = await text('bpm');
+ const countAfterRound = await text('onsetCount');
+ const statusAfterRound = await text('round-status');
  await click('toggle');
- assert.equal(await page.locator('#review').isHidden(),true);
- assert.match(await text('round-status'),/Pronto/);
- assert.equal(await text('onsetCount'),'0');
+ assert.equal(await page.locator('#review').isVisible(),true);
+ assert.equal(await text('round-status'), statusAfterRound);
+ assert.equal(await text('bpm'), bpmAfterRound);
+ assert.equal(await text('onsetCount'), countAfterRound);
  await click('visual-toggle'); await page.evaluate(()=>window.micFail());
  assert.match(await text('status'),/desconectado/);
  assert.match(await text('round-status'),/interrompida/);
  assert.equal(await page.locator('#mode').isDisabled(),false);
- assert.deepEqual(errors,[]);console.log('PASS M7 page: timed preparation/round, manual beats, irregularity, reset, mode isolation, errors, stall, hidden, responsive.');
+ assert.deepEqual(errors,[]);console.log('PASS M7 page: timed preparation/round, manual beats, irregularity, reset, mode isolation, mic relaunch preserves review, errors, stall, hidden, responsive.');
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

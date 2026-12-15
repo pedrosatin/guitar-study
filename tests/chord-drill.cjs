@@ -7,7 +7,7 @@ const path = require('node:path');
     const page = await browser.newPage();
     const errors = []; page.on('pageerror', error => errors.push(error.message));
     await page.goto((process.env.TEST_BASE_URL || 'http://127.0.0.1:4173') + '/');
-    await page.evaluate(() => localStorage.clear());
+    await page.evaluate(() => { localStorage.clear(); sessionStorage.clear(); });
     await page.setContent(`<select id="chord-a"></select><select id="chord-b"></select>
       <button id="start-drill">Iniciar</button><button id="stop-drill">Cancelar</button>
       <p id="drill-time"></p><p id="drill-status"></p>
@@ -54,6 +54,31 @@ const path = require('node:path');
     await finish(); await page.locator('#discard-drill').click();
     assert.equal(await page.evaluate(() => diaryCalls.length), 1);
     assert.equal(await page.locator('#start-drill').isEnabled(), true);
+    assert.equal(await page.evaluate(() => sessionStorage.getItem('guitar-study-chord-drill-pending')), null);
+    await finish();
+    assert.ok(await page.evaluate(() => sessionStorage.getItem('guitar-study-chord-drill-pending')));
+    const base = process.env.TEST_BASE_URL || 'http://127.0.0.1:4173';
+    await page.goto(base + '/poc/m2-chords-diagram/');
+    assert.equal(await page.locator('#drill-result').isVisible(), true);
+    assert.equal(await page.locator('#start-drill').isDisabled(), true);
+    assert.match(await page.locator('#drill-status').textContent(), /Minuto concluído/);
+    assert.equal(await page.locator('#chord-a').inputValue(), 'Em');
+    assert.equal(await page.locator('#chord-b').inputValue(), 'Am');
+    await page.locator('#discard-drill').click();
+    assert.equal(await page.evaluate(() => sessionStorage.getItem('guitar-study-chord-drill-pending')), null);
+    assert.equal(await page.locator('#start-drill').isEnabled(), true);
+    await page.setContent(`<select id="chord-a"></select><select id="chord-b"></select>
+      <button id="start-drill">Iniciar</button><button id="stop-drill">Cancelar</button>
+      <p id="drill-time"></p><p id="drill-status"></p>
+      <form id="drill-result" hidden><input id="drill-count" type="number" required min="0" max="300"><button type="submit">Salvar</button></form>
+      <p id="drill-best"></p>`);
+    await page.addScriptTag({ path: path.join(__dirname, '../poc/m2-chords-diagram/drill.js') });
+    await page.evaluate(() => {
+      window.diaryCalls = window.diaryCalls || [];
+      window.GuitarStudy = { recordPractice: (...args) => { window.diaryCalls.push(args); return true; } };
+      window.initChordDrill([{name:'Em'}, {name:'Am'}, {name:'C'}]);
+    });
+    await page.clock.install();
     for (let count = 1; count <= 5; count++) {
       await finish(); await page.locator('#drill-count').fill(String(count));
       await page.locator('#drill-result button[type=submit]').click();
@@ -79,6 +104,6 @@ const path = require('node:path');
     assert.match(await page.locator('#drill-storage').textContent(), /apenas nesta página/);
     assert.match(await page.locator('#drill-status').textContent(), /bloqueou a gravação do diário/);
     assert.deepEqual(errors, []);
-    console.log('Chord drill passed: preparation, timing, cancellation, captured pair, zero, duplicate submit, discard, history, blocked storage.');
+    console.log('Chord drill passed: preparation, timing, cancellation, captured pair, zero, duplicate submit, discard, pending reload, history, blocked storage.');
   } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });

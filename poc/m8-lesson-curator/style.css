@@ -72,7 +72,8 @@
 .study-app #cards .card:hover { border-color: var(--study-accent); background: var(--study-raised); }
 .study-app #cards .title { font: 600 1.125rem/1.4 var(--study-font); }
 .study-app #cards .num { color: var(--study-accent); }
-.study-app #continue-lesson { justify-self: start; margin: 0; }
+.study-app #continue-lesson { margin: 0; }
+#progress-label, #session-outline { font-variant-numeric: tabular-nums; }
 .study-app .progress-bar { margin: 0; }
 .study-app .modal { max-width: 1120px; background: var(--study-bg); }
 .study-app .modal-body { gap: 24px; }

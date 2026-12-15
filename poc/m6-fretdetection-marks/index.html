@@ -5,7 +5,14 @@
 <script defer src="../../shared/practice-log.js"></script>
 <script defer src="../../shared/shell.js"></script>
 <link rel="stylesheet" href="../../shared/study.css">
-</head><body class="study-app study-module media-controls" data-module="m6"><main class="study-content map-main">
+</head><body class="study-app study-module media-controls" data-module="m6">
+  <a class="study-skip" href="#study-content">Pular para o exercício</a>
+  <nav class="study-shell study-navigation" aria-label="Módulos de estudo">
+    <a class="study-brand" href="../../" aria-label="Violão / Meu estudo"><span class="brand-symbol" aria-hidden="true">v.</span><span>Violão<span class="brand-caption">Meu espaço de estudo</span></span></a>
+    <button class="study-menu-toggle" type="button" aria-controls="study-navigation-links" aria-expanded="false" disabled>Menu</button>
+    <div id="study-navigation-links" class="study-links" hidden></div>
+  </nav>
+  <main id="study-content" tabindex="-1" class="study-content map-main">
 <header class="page-heading"><p class="eyebrow">Localização no instrumento</p><h1>Mapa do braço</h1><p>Aprenda a contar as casas e encontre cinco posições no seu violão. Você pode fazer toda a prática sem câmera e sem tocar uma nota.</p><a href="#practice">Ir para a prática</a></header>
 <section aria-labelledby="learn-title"><h2 id="learn-title">1. Entenda onde começa a contagem</h2>
 <p>A <strong>pestana</strong> é a pequena peça que apoia as cordas junto à cabeça do violão, onde ficam as tarraxas. Os <strong>trastes</strong> são as barras de metal que atravessam o braço. Cada <strong>casa</strong> é um espaço entre essas barras.</p>
@@ -36,4 +43,8 @@
 <details><summary>Estimar o indicador, recurso experimental</summary><p>A opção baixa o modelo de mãos pela internet, de jsDelivr e Google. Mostra a referência mais próxima do indicador em uma imagem plana. Não identifica corda, nota, acorde ou pressão, nem confirma a prática. A mão pode esconder pontos.</p><label><input id="tracking" type="checkbox" disabled> Estimar posição do indicador</label><p id="tracking-status" role="status">Ligue a câmera para usar a estimativa opcional.</p></details>
 <details><summary>Sugerir referências por cor, experimental</summary><p>Recurso opcional para quem já tem cinco referências visuais da mesma cor nas casas 1, 3, 5, 7 e 12. Não é necessário colar nada no violão. Evite objetos dessa cor ao fundo. A sugestão exige exatamente cinco manchas separadas. Confira as etiquetas pela contagem das casas.</p><div class="controls"><label for="hue">Cor da referência</label><input id="hue" type="range" min="0" max="359" value="0"><output id="hue-value">0°</output><label for="direction">Ordem na imagem espelhada</label><select id="direction"><option value="forward">Casa 1 à esquerda</option><option value="reverse">Casa 1 à direita</option></select><button id="suggest" disabled>Sugerir mapa</button></div><p>Vermelho fica próximo de 0°, verde de 120° e azul de 240°. Se a sugestão falhar, use a marcação manual.</p></details>
 </div></div></section><section><h2>Continue seu estudo</h2><p>Para praticar o momento de tocar, siga para <a href="../m7-onset-rhythm/">Ritmo e ataque</a>.</p></section>
-</main><script type="module" src="practice.js"></script><script type="module" src="app.js"></script></body></html>
+</main>
+  <aside class="study-shell" aria-label="Diário de prática">
+    <details><summary>Registrar minha prática</summary></details>
+  </aside>
+<script type="module" src="practice.js"></script><script type="module" src="app.js"></script></body></html>

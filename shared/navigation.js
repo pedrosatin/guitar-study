@@ -19,23 +19,9 @@
     { title: 'Explorar o instrumento', ids: ['m4', 'm5', 'm6', 'm9'] }
   ];
   window.mountStudyNavigation = function (root, current) {
-    const nav = document.createElement('nav');
-    nav.className = 'study-shell study-navigation';
-    nav.setAttribute('aria-label', 'Módulos de estudo');
-    const brand = document.createElement('a');
-    brand.className = 'study-brand';
-    brand.href = root.href;
-    brand.setAttribute('aria-label', 'Violão / Meu estudo');
-    brand.innerHTML = '<span class="brand-symbol" aria-hidden="true">v.</span><span>Violão<span class="brand-caption">Meu espaço de estudo</span></span>';
-    const toggle = document.createElement('button');
-    toggle.className = 'study-menu-toggle';
-    toggle.type = 'button';
-    toggle.textContent = 'Menu';
-    toggle.setAttribute('aria-controls', 'study-navigation-links');
-    toggle.setAttribute('aria-expanded', 'false');
-    const links = document.createElement('div');
-    links.id = 'study-navigation-links';
-    links.className = 'study-links';
+    const nav = document.querySelector('.study-navigation');
+    const toggle = nav.querySelector('.study-menu-toggle');
+    const links = document.getElementById('study-navigation-links');
     function addLink(title, href, active, icon) {
       const link = document.createElement('a');
       link.href = href;
@@ -66,28 +52,70 @@
     note.className = 'nav-note';
     note.textContent = 'No seu tempo. Uma prática de cada vez.';
     links.append(note);
-    nav.append(brand, toggle, links);
-    document.body.prepend(nav);
+    const brand = nav.querySelector('.study-brand');
     const desktop = matchMedia('(min-width: 1200px)');
+    const menuLinks = [...links.querySelectorAll('a')];
+    const first = menuLinks[0];
+    const last = menuLinks.at(-1);
+    const isOpen = () => toggle.getAttribute('aria-expanded') === 'true';
+
     function setOpen(open) {
       toggle.setAttribute('aria-expanded', String(open));
       links.hidden = !desktop.matches && !open;
     }
-    toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+
+    function closeMenu() {
+      setOpen(false);
+      toggle.focus();
+    }
+
+    toggle.addEventListener('click', () => {
+      if (isOpen()) closeMenu();
+      else {
+        setOpen(true);
+        first.focus();
+      }
+    });
+    const sameDocument = (left, right) => {
+      const normalize = pathname => pathname.replace(/\/index\.html$/i, '/');
+      return left.origin === right.origin && normalize(left.pathname) === normalize(right.pathname);
+    };
     nav.addEventListener('keydown', event => {
-      if (event.key === 'Escape' && !desktop.matches && !links.hidden) {
-        setOpen(false);
-        toggle.focus();
+      if (!isOpen()) return;
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        closeMenu();
+        return;
+      }
+      if (event.key !== 'Tab') return;
+      if (event.shiftKey && document.activeElement === brand) {
+        event.preventDefault();
+        last.focus();
+      }
+      if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        brand.focus();
+      }
+    });
+    document.addEventListener('click', event => {
+      if (isOpen() && !nav.contains(event.target)) {
+        if (nav.contains(document.activeElement)) closeMenu();
+        else setOpen(false);
       }
     });
     links.addEventListener('click', event => {
-      if (event.target.closest('a') && !desktop.matches) setOpen(false);
+      const link = event.target.closest('a');
+      if (!link || !isOpen() || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      closeMenu();
+      if (link.hash && sameDocument(new URL(link.href), location)) {
+        document.getElementById(link.hash.slice(1))?.focus();
+      }
     });
     desktop.addEventListener('change', () => {
-      // Do not strand keyboard focus in the menu when switching to mobile.
       if (!desktop.matches && links.contains(document.activeElement)) toggle.focus();
       setOpen(false);
     });
     setOpen(false);
+    toggle.disabled = false;
   };
 })();

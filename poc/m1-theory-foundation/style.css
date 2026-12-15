@@ -214,3 +214,30 @@ ul.itens li .descricao {
 #quiz-help[hidden] {
   display: none;
 }
+
+.diagram-stage {
+  aspect-ratio: 860 / 400;
+  max-block-size: 480px;
+}
+
+.diagram-stage p {
+  margin: 0;
+}
+
+.diagram-tip {
+  min-block-size: calc(5lh + 1rem + 2px);
+}
+
+#audio-status {
+  min-block-size: 3lh;
+}
+
+@media (min-width: 700px) {
+  .diagram-tip {
+    min-block-size: calc(2lh + 1rem + 2px);
+  }
+
+  #audio-status {
+    min-block-size: 2lh;
+  }
+}

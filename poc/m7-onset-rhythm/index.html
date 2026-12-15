@@ -9,7 +9,14 @@
 <script defer src="../../shared/shell.js"></script>
 <link rel="stylesheet" href="../../shared/study.css">
 </head>
-<body class="study-app study-module" data-module="m7"><main class="study-content rhythm-main">
+<body class="study-app study-module" data-module="m7">
+  <a class="study-skip" href="#study-content">Pular para o exercício</a>
+  <nav class="study-shell study-navigation" aria-label="Módulos de estudo">
+    <a class="study-brand" href="../../" aria-label="Violão / Meu estudo"><span class="brand-symbol" aria-hidden="true">v.</span><span>Violão<span class="brand-caption">Meu espaço de estudo</span></span></a>
+    <button class="study-menu-toggle" type="button" aria-controls="study-navigation-links" aria-expanded="false" disabled>Menu</button>
+    <div id="study-navigation-links" class="study-links" hidden></div>
+  </nav>
+  <main id="study-content" tabindex="-1" class="study-content rhythm-main">
 <header class="page-heading"><p class="eyebrow">Prática de violão · Ritmo</p><h1>Mantenha uma batida regular</h1><p>Primeiro acompanhe a contagem com um dedo. Depois experimente no violão. Cada rodada tem quatro pulsos de preparação e 30 segundos de prática.</p><a href="#exercise">Ir para o exercício</a></header>
 <section aria-labelledby="learn-title"><h2 id="learn-title">1. Entenda o movimento</h2>
 <p>O <strong>pulso</strong> é uma marca de tempo que se repete com intervalos iguais. Conte em voz alta <strong>1, 2, 3, 4</strong> e volte ao 1. Cada número pede uma batida; a volta ao 1 não tem pausa.</p>
@@ -41,4 +48,8 @@
 <div id="review" hidden><h3>Como foi para você?</h3><label><input type="checkbox"> Consegui continuar a contagem sem parar na volta ao 1.</label><label><input type="checkbox"> Fiz um movimento por pulso, com a mão confortável.</label><p>Se perdeu a contagem, repita em 50 BPM. Se ficou confortável, repita a mesma velocidade com o violão ou pratique um acorde em <a href="../m3-chordpro-player/">Cifras e metrônomo</a>.</p><p>A conclusão indica que o tempo terminou. Confira o que você conseguiu fazer antes de avançar.</p></div>
 <p>A rodada e as marcações são apagadas ao recarregar ou sair. Use "Registrar minha prática" no diário para anotar o tempo que praticou e o que deseja repetir; esta rodada não salva minutos automaticamente.</p>
 <p>Depois, organize sua próxima prática em <a href="../m8-lesson-curator/">Plano de estudo</a>.</p></section>
-</main><script type="module" src="app.js"></script></body></html>
+</main>
+  <aside class="study-shell" aria-label="Diário de prática">
+    <details><summary>Registrar minha prática</summary></details>
+  </aside>
+<script type="module" src="app.js"></script></body></html>

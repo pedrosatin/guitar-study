@@ -16,7 +16,13 @@
 <link rel="stylesheet" href="../../shared/study.css">
 </head>
 <body class="study-app study-module" data-module="m8">
-  <main class="study-content ">
+  <a class="study-skip" href="#study-content">Pular para o exercício</a>
+  <nav class="study-shell study-navigation" aria-label="Módulos de estudo">
+    <a class="study-brand" href="../../" aria-label="Violão / Meu estudo"><span class="brand-symbol" aria-hidden="true">v.</span><span>Violão<span class="brand-caption">Meu espaço de estudo</span></span></a>
+    <button class="study-menu-toggle" type="button" aria-controls="study-navigation-links" aria-expanded="false" disabled>Menu</button>
+    <div id="study-navigation-links" class="study-links" hidden></div>
+  </nav>
+  <main id="study-content" tabindex="-1" class="study-content ">
 <header class="page-heading app">
     <div>
       <h1>Plano de estudo</h1>
@@ -32,19 +38,54 @@
 <p>Comece pela aula 1 se este é seu primeiro contato. Todas as aulas ficam disponíveis para consulta. A ordem sugerida ajuda a preparar cada exercício.</p>
 <label for="session-minutes">Quanto tempo você tem hoje?</label>
 <select id="session-minutes"><option value="5">5 minutos</option><option value="10" selected>10 minutos</option><option value="20">20 minutos</option></select>
-<p id="session-outline" role="status"></p>
+<p id="session-outline" role="status">2 min para preparar a posição e revisar a instrução; 6 min para repetir um exercício da aula; 2 min para conferir os objetivos e anotar o próximo passo. Afine antes de praticar se precisar.</p>
 <p>Esse tempo é uma sugestão, sem cronômetro. Você pode dividir uma aula entre vários dias. Pare para descansar se sentir desconforto.</p>
 </section>
     <div class="progress-bar">
       <span id="progress-label">0 de 5 lições concluídas</span>
       <div class="bar"><div class="fill" id="progress-fill"></div></div>
     </div>
-    <p id="lesson-status" role="status"></p><button class="btn primary" id="continue-lesson">Continuar estudos</button><p id="next-guidance"></p></div>
-<div class="plan-lessons"><h2>Escolha uma aula</h2><div class="grid" id="cards"></div>
+    <p id="lesson-status" role="status"></p><button class="btn primary" id="continue-lesson">Continuar aula 1: Primeiros passos com o violão</button><p id="next-guidance">Retome a última aula incompleta que abriu. Para avançar, confira os objetivos dentro dela. Uma dificuldade é motivo para repetir o exercício com calma.</p></div>
+<div class="plan-lessons"><h2>Escolha uma aula</h2><div class="grid" id="cards">
+  <button type="button" class="card" data-id="lesson-01">
+    <span class="num">Lição 1 · cerca de 10 min, divisíveis em sessões</span>
+    <span class="title">Primeiros passos com o violão</span>
+    <span class="meta"><span class="status todo">▸ a começar</span></span>
+    <span class="chips"><span class="chip none">nenhum acorde</span></span>
+  </button>
+  <button type="button" class="card" data-id="lesson-02">
+    <span class="num">Lição 2 · cerca de 15 min, divisíveis em sessões</span>
+    <span class="title">Primeiro acorde: Em</span>
+    <span class="meta"><span class="status locked">Antes de praticar, revise: Primeiros passos com o violão</span></span>
+    <span class="chips"><span class="chip">Em</span></span>
+  </button>
+  <button type="button" class="card" data-id="lesson-03">
+    <span class="num">Lição 3 · cerca de 15 min, divisíveis em sessões</span>
+    <span class="title">Dois acordes: Em e Am</span>
+    <span class="meta"><span class="status locked">Antes de praticar, revise: Primeiro acorde: Em</span></span>
+    <span class="chips"><span class="chip">Em</span><span class="chip">Am</span></span>
+  </button>
+  <button type="button" class="card" data-id="lesson-04">
+    <span class="num">Lição 4 · cerca de 20 min, divisíveis em sessões</span>
+    <span class="title">Acrescente C, G e D, um por vez</span>
+    <span class="meta"><span class="status locked">Antes de praticar, revise: Dois acordes: Em e Am</span></span>
+    <span class="chips"><span class="chip">C</span><span class="chip">G</span><span class="chip">D</span><span class="chip">Em</span><span class="chip">Am</span></span>
+  </button>
+  <button type="button" class="card" data-id="lesson-05">
+    <span class="num">Lição 5 · cerca de 20 min, divisíveis em sessões</span>
+    <span class="title">Seu primeiro estudo completo</span>
+    <span class="meta"><span class="status locked">Antes de praticar, revise: Acrescente C, G e D, um por vez</span></span>
+    <span class="chips"><span class="chip">G</span><span class="chip">D</span><span class="chip">Am</span><span class="chip">C</span></span>
+  </button>
+</div>
 <p>As marcações, a última aula e suas anotações ficam neste navegador. Concluir uma aula é sua autoavaliação e não registra minutos. Use o Diário de prática ao fim da página para registrar o tempo que realmente praticou.</p>
 <p>O botão "Zerar este plano" apaga apenas conclusões, objetivos e anotações destas cinco aulas. O diário e os outros módulos são preservados. A exportação do diário não inclui este plano.</p>
 </div>
   </main>
+  <aside class="study-shell" aria-label="Diário de prática">
+    <details><summary>Registrar minha prática</summary></details>
+  </aside>
+
 
   <div class="modal-backdrop" id="modal" role="dialog" aria-modal="true" aria-labelledby="m-title" aria-hidden="true">
     <div class="modal">

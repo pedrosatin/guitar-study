@@ -10,19 +10,34 @@
   <script defer src="shared/catalog.js"></script>
   <script defer src="shared/progress.js"></script>
   <script defer src="shared/navigation.js"></script>
-  <script defer src="shared/practice-log.js"></script>
   <script defer src="shared/shell.js"></script>
   <script defer src="shared/home.js"></script>
 </head>
 <body class="study-app study-home">
-  <main id="content" class="study-content">
+  <a class="study-skip" href="#content">Pular para o conteúdo</a>
+  <nav class="study-shell study-navigation" aria-label="Módulos de estudo">
+    <a class="study-brand" href="./" aria-label="Violão / Meu estudo"><span class="brand-symbol" aria-hidden="true">v.</span><span>Violão<span class="brand-caption">Meu espaço de estudo</span></span></a>
+    <button class="study-menu-toggle" type="button" aria-controls="study-navigation-links" aria-expanded="false" disabled>Menu</button>
+    <div id="study-navigation-links" class="study-links" hidden></div>
+  </nav>
+  <main id="content" tabindex="-1" class="study-content">
     <div class="intro"><span class="eyebrow">Uma prática de cada vez</span><h1>Um pouco de prática.<br>Um novo som.</h1><p class="muted">Aprenda a montar os acordes, manter o tempo e tocar com mais clareza. Escolha uma aula ou vá direto à ferramenta que precisa.</p></div>
     <div class="dashboard">
       <section class="panel" aria-labelledby="routine-title"><span class="eyebrow">Rotina sugerida · 15 minutos</span><h2 id="routine-title">Pegue o violão e comece</h2><ol class="routine"><li><a href="poc/m4-pitch-detect/">Confira a afinação</a> · 2 min</li><li><a href="poc/m2-chords-diagram/">Pratique dois acordes e a troca entre eles</a> · 5 min</li><li><a href="poc/m3-chordpro-player/">Toque a sequência no metrônomo</a> · 5 min</li><li>Repita o trecho mais difícil e anote o que melhorar · 3 min</li></ol><a class="study-action" href="poc/m8-lesson-curator/">Abrir meu plano de estudo</a></section>
-      <section class="panel" aria-labelledby="today-title"><h2 id="today-title">Sua prática de hoje</h2><p id="today-total">0 minutos registrados</p><progress id="today-progress" max="15" value="0" aria-label="Progresso da meta diária"></progress><form class="goal-form" id="goal-form"><label for="goal">Meta diária em minutos<input id="goal" type="number" min="5" max="120" step="1" value="15" required></label><button type="submit" class="secondary">Salvar meta</button></form><p id="goal-status" role="status" class="muted"></p><p class="muted">Ao terminar um exercício, use "Registrar minha prática" no fim da página.</p><p id="week-total" class="muted"></p></section>
+      <section class="panel" aria-labelledby="today-title"><h2 id="today-title">Sua prática de hoje</h2><p id="today-total">0 de 15 minutos registrados</p><progress id="today-progress" max="15" value="0" aria-label="Progresso da meta diária"></progress><form class="goal-form" id="goal-form"><label for="goal">Meta diária em minutos<input id="goal" type="number" min="5" max="120" step="1" value="15" required></label><button type="submit" class="secondary">Salvar meta</button></form><p id="goal-status" role="status" class="muted"></p><p class="muted">Ao terminar um exercício, use "Registrar minha prática" no fim da página.</p><p id="week-total" class="muted">Últimos 7 dias: 0 min em 0 dias de prática.</p></section>
     </div>
-    <section id="modules" aria-labelledby="modules-title"><h2 id="modules-title">O que você quer estudar?</h2><p class="muted">Começando do zero? Abra Fundamentos e siga para o Plano de estudo.</p><div id="module-list" class="module-grid"></div></section>
-    <section id="history" aria-labelledby="history-title"><h2 id="history-title">Diário de prática</h2><p class="muted">Guarde o que conseguiu tocar e o que quer repetir.</p><div id="session-list"></div><button id="export" class="secondary" type="button">Exportar meus registros</button><p id="history-status" role="status"></p></section>
+    <section id="modules" aria-labelledby="modules-title"><h2 id="modules-title">O que você quer estudar?</h2><p class="muted">Começando do zero? Abra Fundamentos e siga para o Plano de estudo.</p><div id="module-list" class="module-grid">
+        <article class="module"><span class="module-number">01</span><div><span class="tag">Aprender</span><h3><a href="poc/m1-theory-foundation/">Fundamentos</a></h3><p>Conheça o instrumento, as cordas e a leitura das cifras.</p></div></article>
+        <article class="module"><span class="module-number">02</span><div><span class="tag">Praticar</span><h3><a href="poc/m2-chords-diagram/">Acordes e trocas</a></h3><p>Veja onde colocar os dedos, ouça os acordes e treine as trocas.</p></div></article>
+        <article class="module"><span class="module-number">03</span><div><span class="tag">Praticar</span><h3><a href="poc/m3-chordpro-player/">Cifras e metrônomo</a></h3><p>Acompanhe uma sequência de acordes em um andamento confortável.</p></div></article>
+        <article class="module"><span class="module-number">04</span><div><span class="tag">Preparar</span><h3><a href="poc/m4-pitch-detect/">Afinador</a></h3><p>Compare uma corda solta com a afinação padrão pelo microfone.</p></div></article>
+        <article class="module"><span class="module-number">05</span><div><span class="tag">Observar</span><h3><a href="poc/m5-mediapipe-mirror/">Espelho de prática</a></h3><p>Observe suas mãos pela câmera e revise sua posição.</p></div></article>
+        <article class="module"><span class="module-number">06</span><div><span class="tag">Observar</span><h3><a href="poc/m6-fretdetection-marks/">Mapa do braço</a></h3><p>Aprenda a contar casas e encontre posições, com câmera opcional.</p></div></article>
+        <article class="module"><span class="module-number">07</span><div><span class="tag">Praticar</span><h3><a href="poc/m7-onset-rhythm/">Treino de ritmo</a></h3><p>Pratique o pulso com toques, violão ou microfone.</p></div></article>
+        <article class="module"><span class="module-number">08</span><div><span class="tag">Aprender</span><h3><a href="poc/m8-lesson-curator/">Plano de estudo</a></h3><p>Siga aulas em sequência com exercícios e critérios de conclusão.</p></div></article>
+        <article class="module"><span class="module-number">09</span><div><span class="tag">Explorar</span><h3><a href="poc/m9-audio-tabs/">Áudio para tablatura</a></h3><p>Transcreva um trecho de áudio em uma tablatura sugerida e revise as notas.</p></div></article>
+      </div></section>
+    <section id="history" aria-labelledby="history-title" tabindex="-1"><h2 id="history-title">Diário de prática</h2><p class="muted">Guarde o que conseguiu tocar e o que quer repetir.</p><button id="export" class="secondary" type="button" disabled>Exportar meus registros</button><p id="history-status" role="status"></p><div id="session-list"><p>Seu primeiro treino ainda não foi registrado. Escolha um módulo acima para começar.</p></div></section>
     <noscript>Ative o JavaScript para usar os exercícios e salvar sua prática.</noscript>
   </main>
   <footer>Seu progresso fica neste navegador. Áudio e vídeo são processados no dispositivo. Os módulos de câmera usam modelos externos e precisam de internet. Criado por <a href="https://github.com/pedrosatin">@pedrosatin</a>.</footer>

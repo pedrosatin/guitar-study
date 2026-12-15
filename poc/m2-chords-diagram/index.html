@@ -24,7 +24,13 @@
 <link rel="stylesheet" href="../../shared/study.css">
 </head>
 <body class="study-app study-module" data-module="m2">
-<main class="study-content ">
+  <a class="study-skip" href="#study-content">Pular para o exercício</a>
+  <nav class="study-shell study-navigation" aria-label="Módulos de estudo">
+    <a class="study-brand" href="../../" aria-label="Violão / Meu estudo"><span class="brand-symbol" aria-hidden="true">v.</span><span>Violão<span class="brand-caption">Meu espaço de estudo</span></span></a>
+    <button class="study-menu-toggle" type="button" aria-controls="study-navigation-links" aria-expanded="false" disabled>Menu</button>
+    <div id="study-navigation-links" class="study-links" hidden></div>
+  </nav>
+  <main id="study-content" tabindex="-1" class="study-content ">
 <header class="page-heading">
   <h1>Seus primeiros acordes e trocas</h1>
   <p>Comece com Mi menor e Lá menor. Reserve cerca de 15 minutos, com pausas quando precisar.</p>
@@ -75,6 +81,10 @@
   <section class="trainer"><h2>Outros acordes para consultar depois</h2><p>Pratique Em e Am primeiro. Abra esta lista quando quiser experimentar outro acorde.</p><details><summary>Ver Dó maior, Sol maior, Ré maior e Ré menor</summary><div class="grid" id="grid"></div></details></section>
   <section class="trainer"><h2>O que fazer depois</h2><p>Quando conseguir alternar Em e Am com as cordas previstas soando, use <a href="../m3-chordpro-player/">Cifras e metrônomo</a> para experimentar trocas seguindo uma contagem. Se as notas ainda saem abafadas, repita a conferência de cada acorde antes de tentar acelerar.</p><p>Anote no diário qual corda ou movimento deu mais trabalho. A contagem é sua autoavaliação; esta página não detecta os acordes tocados.</p></section>
 </main>
+  <aside class="study-shell" aria-label="Diário de prática">
+    <details><summary>Registrar minha prática</summary></details>
+  </aside>
+
 <script src="drill.js"></script>
 <script src="app.js"></script>
 </body>

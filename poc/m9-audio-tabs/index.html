@@ -9,7 +9,13 @@
 <script defer src="tablature.js"></script><script defer src="app.js"></script>
 </head>
 <body class="study-app study-module" data-module="m9">
-<main class="study-content">
+  <a class="study-skip" href="#study-content">Pular para o exercício</a>
+  <nav class="study-shell study-navigation" aria-label="Módulos de estudo">
+    <a class="study-brand" href="../../" aria-label="Violão / Meu estudo"><span class="brand-symbol" aria-hidden="true">v.</span><span>Violão<span class="brand-caption">Meu espaço de estudo</span></span></a>
+    <button class="study-menu-toggle" type="button" aria-controls="study-navigation-links" aria-expanded="false" disabled>Menu</button>
+    <div id="study-navigation-links" class="study-links" hidden></div>
+  </nav>
+  <main id="study-content" tabindex="-1" class="study-content">
 <header class="page-heading"><p class="eyebrow">Áudio para tablatura · Experimental</p><h1>Ouça, transcreva e experimente no braço</h1>
 <p>Escolha um trecho de guitarra ou violão e receba uma tablatura para revisar. Comece com poucas notas, tocadas uma por vez, com som limpo e sem outros instrumentos.</p></header>
 <section class="study-half" aria-labelledby="source-title"><h2 id="source-title">1. Escolha o áudio</h2>
@@ -43,4 +49,8 @@
 </div>
 </section>
 <section aria-labelledby="limits-title"><h2 id="limits-title">Como conseguir um resultado melhor</h2><p>Afine o instrumento, grave perto do microfone e comece com 5 a 10 segundos. Acordes, distorção, ruído e banda completa podem produzir notas extras ou ausentes. A tablatura é uma sugestão de posições, não uma confirmação de como o músico tocou.</p><p>A análise pode levar alguns minutos em celulares. Você pode cancelar a qualquer momento. O exemplo usa notas sintetizadas para demonstrar o fluxo; ele não mede a precisão com um instrumento real.</p><p>Reconhecimento com <a href="https://github.com/spotify/basic-pitch-ts">Basic Pitch, do Spotify</a>. <a href="basic-pitch-license.txt">Licença do Basic Pitch</a> e <a href="tensorflow-license.txt">licença do TensorFlow.js</a>.</p></section>
-</main></body></html>
+</main>
+  <aside class="study-shell" aria-label="Diário de prática">
+    <details><summary>Registrar minha prática</summary></details>
+  </aside>
+</body></html>

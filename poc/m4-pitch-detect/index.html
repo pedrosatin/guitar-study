@@ -15,7 +15,13 @@
 <link rel="stylesheet" href="../../shared/study.css">
 </head>
 <body class="study-app study-module" data-module="m4">
-<main class="study-content tuner-main">
+  <a class="study-skip" href="#study-content">Pular para o exercício</a>
+  <nav class="study-shell study-navigation" aria-label="Módulos de estudo">
+    <a class="study-brand" href="../../" aria-label="Violão / Meu estudo"><span class="brand-symbol" aria-hidden="true">v.</span><span>Violão<span class="brand-caption">Meu espaço de estudo</span></span></a>
+    <button class="study-menu-toggle" type="button" aria-controls="study-navigation-links" aria-expanded="false" disabled>Menu</button>
+    <div id="study-navigation-links" class="study-links" hidden></div>
+  </nav>
+  <main id="study-content" tabindex="-1" class="study-content tuner-main">
 <header class="page-heading">
 <p class="eyebrow">Afinador · Afinação padrão para seis cordas</p>
 <h1>Afine uma corda por vez</h1>
@@ -86,6 +92,10 @@
 <p>Quando terminar, desligue o microfone e <a href="../m2-chords-diagram/">toque Em e Am na aula de Acordes</a>. O som deve ficar limpo, sem cordas abafadas. Se precisar, registre o tempo que praticou no diário abaixo.</p>
 </section>
 </main>
+  <aside class="study-shell" aria-label="Diário de prática">
+    <details><summary>Registrar minha prática</summary></details>
+  </aside>
+
 <script src="app.js"></script>
 </body>
 </html>

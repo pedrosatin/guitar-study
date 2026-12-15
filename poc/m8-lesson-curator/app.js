@@ -72,40 +72,20 @@
     const allDone = lessons.every(l => isComplete(l.id));
     document.getElementById("continue-lesson").textContent = allDone ? "Revisar aula 1" : `Continuar aula ${lessons.indexOf(next) + 1}: ${next.title}`;
     document.getElementById("next-guidance").textContent = allDone ? "Você concluiu as cinco aulas pela sua autoavaliação. Escolha uma para revisar ou pratique a troca que anotou como difícil. Repetir ajuda a conferir se o movimento continua confortável." : "Retome a última aula incompleta que abriu. Para avançar, confira os objetivos dentro dela. Uma dificuldade é motivo para repetir o exercício com calma.";
-    const host = document.getElementById("cards");
-    host.innerHTML = "";
-    lessons.forEach((lesson, idx) => {
-      const card = document.createElement("button");
-      card.type = "button";
-      card.className = "card";
-      card.dataset.id = lesson.id;
-
-      let chordsHtml = "";
-      if (!lesson.chords || lesson.chords.length === 0) {
-        chordsHtml = '<span class="chip none">nenhum acorde</span>';
+    document.querySelectorAll("#cards .card").forEach(card => {
+      const lesson = lessons.find(item => item.id === card.dataset.id);
+      const pending = lesson.prerequisites.filter(id => !isComplete(id));
+      const status = card.querySelector(".status");
+      if (isComplete(lesson.id)) {
+        status.className = "status done";
+        status.textContent = "✓ completo";
+      } else if (pending.length) {
+        status.className = "status locked";
+        status.textContent = `Antes de praticar, revise: ${pending.map(id => lessons.find(item => item.id === id).title).join(", ")}`;
       } else {
-        chordsHtml = lesson.chords.map(c =>
-          `<span class="chip">${c.name}</span>`).join("");
+        status.className = "status todo";
+        status.textContent = "▸ a começar";
       }
-      const done = isComplete(lesson.id);
-      const prereqPending = lesson.prerequisites.filter(p => !isComplete(p));
-      let statusHtml;
-      if (done) {
-        statusHtml = '<span class="status done">✓ completo</span>';
-      } else if (prereqPending.length > 0) {
-        statusHtml = `<span class="status locked">Antes de praticar, revise: ${prereqPending.map(id => escapeHtml(lessons.find(l => l.id === id)?.title || id)).join(", ")}</span>`;
-      } else {
-        statusHtml = '<span class="status todo">▸ a começar</span>';
-      }
-
-      card.innerHTML = `
-        <div class="num">Lição ${idx + 1} · cerca de ${lesson.duration_minutes} min, divisíveis em sessões</div>
-        <div class="title">${escapeHtml(lesson.title)}</div>
-        <div class="meta">${statusHtml}</div>
-        <div class="chips">${chordsHtml}</div>
-      `;
-      card.addEventListener("click", () => openLesson(lesson.id));
-      host.appendChild(card);
     });
     renderProgress();
   }
@@ -387,7 +367,7 @@
   }
 
   function setPageInert(inert) {
-    for (const element of document.querySelectorAll('body > main, body > nav, body > aside')) {
+    for (const element of document.querySelectorAll('body > main, body > nav, body > aside, body > .study-skip')) {
       element.inert = inert;
     }
   }
@@ -396,10 +376,8 @@
     if (!currentLesson) return;
     const modal = document.getElementById("modal"); modal.classList.remove("open"); modal.setAttribute("aria-hidden", "true");
     setPageInert(false); document.body.style.overflow = "";
-    const cardId = returnFocus?.dataset?.id;
     renderCards();
-    const focusTarget = cardId ? document.querySelector(`[data-id="${cardId}"]`) : returnFocus;
-    if (focusTarget?.isConnected) focusTarget.focus(); else document.getElementById("continue-lesson").focus();
+    (returnFocus || document.getElementById("continue-lesson")).focus();
     stopMetronome();
     currentLesson = null;
   }
@@ -418,6 +396,9 @@
     window.addEventListener("pagehide", stopMetronome);
     document.getElementById("session-minutes").addEventListener("change", event => { plan.minutes = Number(event.target.value); persistPlan(); renderSession(); });
     document.getElementById("continue-lesson").addEventListener("click", () => openLesson(resumeLesson().id));
+    document.querySelectorAll("#cards .card").forEach(card => {
+      card.addEventListener("click", () => openLesson(card.dataset.id));
+    });
     document.addEventListener("visibilitychange", () => { if (document.hidden) { stopMetronome(); const status = document.querySelector(".practice-status"); if (status) status.textContent = "Prática interrompida ao sair da página. Prepare-se e reinicie."; } });
     document.getElementById("modal").addEventListener("keydown", event => {
       if (event.key !== "Tab") return;

@@ -35,6 +35,8 @@ def render_index() -> str:
     source = (ROOT / "index.html").read_text(encoding="utf-8")
     if source.count(CARDS_MARKER) != 1:
         raise ValueError(f"index.html must contain {CARDS_MARKER} exactly once")
+    if not re.search(rf'<div id="module-list"[^>]*>\s*{re.escape(CARDS_MARKER)}\s*</div>', source):
+        raise ValueError(f"#module-list must contain only {CARDS_MARKER}")
     cards = "\n".join(render_card(number, module) for number, module in enumerate(load_catalog(), 1))
     return source.replace(CARDS_MARKER, cards)
 

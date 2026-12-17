@@ -35,6 +35,8 @@ function contrast(a, b) {
       assert.equal(await page.locator('main').evaluate(el => el === document.activeElement), true);
       await menu.click();
       assert.equal(await menu.getAttribute('aria-expanded'), 'true');
+      const outsideInert = () => page.locator('body > main, body > aside, body > footer, body > .study-skip').evaluateAll(els => els.map(el => el.inert));
+      assert.ok((await outsideInert()).every(Boolean), `${route}: content behind open menu is inert`);
       const currentNavigation = await links.locator('a').evaluateAll(els => els.map(el => ({text: el.textContent, href: el.getAttribute('href')})));
       if (!navigation) navigation = currentNavigation;
       else assert.deepEqual(currentNavigation, navigation, 'same navigation across pages');
@@ -45,6 +47,16 @@ function contrast(a, b) {
       await page.keyboard.press('Escape');
       assert.equal(await links.isVisible(), false);
       assert.equal(await menu.evaluate(el => el === document.activeElement), true);
+      assert.ok(!(await outsideInert()).some(Boolean), `${route}: Escape restores content`);
+      await menu.click();
+      await page.mouse.click(5, 890);
+      assert.equal(await links.isVisible(), false, `${route}: outside click closes menu`);
+      assert.ok(!(await outsideInert()).some(Boolean), `${route}: outside click restores content`);
+      await menu.click();
+      await page.setViewportSize({width: 1440, height: 900});
+      await page.waitForFunction(() => !document.querySelector('body > main').inert);
+      assert.ok(!(await outsideInert()).some(Boolean), `${route}: desktop layout restores content`);
+      await page.setViewportSize({width: 320, height: 900});
       for (const width of [320, 768, 1024, 1440]) {
         await page.setViewportSize({width, height: 960});
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `${route}: overflow at ${width}`);

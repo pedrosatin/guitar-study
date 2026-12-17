@@ -54,10 +54,16 @@
     const first = menuLinks[0];
     const last = menuLinks.at(-1);
     const isOpen = () => toggle.getAttribute('aria-expanded') === 'true';
+    let inerted = [];
 
     function setOpen(open) {
       toggle.setAttribute('aria-expanded', String(open));
       links.hidden = !desktop.matches && !open;
+      for (const element of inerted) element.inert = false;
+      inerted = open && !desktop.matches
+        ? [...document.querySelectorAll('body > main, body > aside, body > footer, body > .study-skip')].filter(element => !element.inert)
+        : [];
+      for (const element of inerted) element.inert = true;
     }
 
     function closeMenu() {

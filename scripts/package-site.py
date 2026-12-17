@@ -1,13 +1,71 @@
-"""Copy tracked application files into the GitHub Pages artifact."""
+"""Build the GitHub Pages artifact, or serve the sources with --serve."""
+from functools import partial
+from html import escape
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from io import BytesIO
 from pathlib import Path
+from urllib.parse import urlsplit
+import json
 import re
 import shutil
 import subprocess
+import sys
 
 ROOT = Path(__file__).resolve().parent.parent
 DESTINATION = ROOT / "_site"
 EXTENSIONS = {".html", ".css", ".js", ".json", ".svg", ".png", ".jpg", ".webp", ".woff2", ".mp3", ".wav", ".bin", ".txt"}
 CSS_IMPORT_RE = re.compile(r"""^\s*@import\s+(?:url\(\s*(['"]?)([^'")]+)\1\s*\)|(['"])([^'"]+)\3)\s*;\s*$""", re.MULTILINE)
+CARDS_MARKER = "{{module-cards}}"
+
+
+def load_catalog() -> list[dict]:
+    return json.loads((ROOT / "shared/catalog.json").read_text(encoding="utf-8"))
+
+
+def render_card(number: int, module: dict) -> str:
+    text = {key: escape(str(value)) for key, value in module.items()}
+    return (
+        f'        <article class="module"><span class="module-number">{number:02}</span><div>'
+        f'<span class="tag">{text["tag"]}</span><h3><a href="poc/{text["path"]}/">{text["title"]}</a></h3>'
+        f'<p>{text["description"]}</p></div></article>'
+    )
+
+
+def render_index() -> str:
+    source = (ROOT / "index.html").read_text(encoding="utf-8")
+    if source.count(CARDS_MARKER) != 1:
+        raise ValueError(f"index.html must contain {CARDS_MARKER} exactly once")
+    cards = "\n".join(render_card(number, module) for number, module in enumerate(load_catalog(), 1))
+    return source.replace(CARDS_MARKER, cards)
+
+
+def render_catalog_script() -> str:
+    return f"window.STUDY_MODULES = {json.dumps(load_catalog(), ensure_ascii=False)};\n"
+
+
+GENERATED = {"index.html": render_index, "shared/catalog.js": render_catalog_script}
+
+
+class SourceHandler(SimpleHTTPRequestHandler):
+    def send_head(self):
+        name = urlsplit(self.path).path.lstrip("/") or "index.html"
+        if name not in GENERATED:
+            return super().send_head()
+        body = GENERATED[name]().encode()
+        self.send_response(200)
+        self.send_header("Content-Type", self.guess_type(name))
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        return BytesIO(body)
+
+
+def serve():
+    with ThreadingHTTPServer(("127.0.0.1", 4173), partial(SourceHandler, directory=ROOT)) as server:
+        print("Serving http://127.0.0.1:4173/")
+        try:
+            server.serve_forever()
+        except KeyboardInterrupt:
+            pass
 
 
 def bundle_css(path: Path, tracked_set: set[Path], stack: tuple[Path, ...] = (), inlined: set[Path] | None = None) -> str:
@@ -69,11 +127,11 @@ def main():
         else:
             shutil.copyfile(source, target)
         count += 1
-    if not (DESTINATION / "index.html").is_file():
-        raise ValueError("Missing index.html")
+    for name, render in GENERATED.items():
+        (DESTINATION / name).write_text(render(), encoding="utf-8")
     (DESTINATION / ".nojekyll").touch()
     print(f"Packaged {count} application files in {DESTINATION.name}/")
 
 
 if __name__ == "__main__":
-    main()
+    serve() if "--serve" in sys.argv[1:] else main()

@@ -14,11 +14,12 @@ cd guitar-study
 With Python 3 installed, run:
 
 ```sh
-python3 -m http.server 4173 --bind 127.0.0.1
+npm run dev
 ```
 
-Open http://127.0.0.1:4173/. You can also run `npm run dev`.
-Don't open the HTML files directly via `file://`: the JavaScript modules and media access need a server. Microphone and camera only work on localhost or HTTPS, after explicit permission.
+Or directly: `python3 scripts/package-site.py --serve`. This generates `shared/catalog.js` and the home cards from `shared/catalog.json`, then serves the site at http://127.0.0.1:4173/.
+
+A plain static server (`python3 -m http.server`) on the repo root no longer works: it would deliver the `{{module-cards}}` placeholder and 404 on `shared/catalog.js`. The single source for module titles, tags and card descriptions is `shared/catalog.json` — edit it there; `index.html` and `catalog.js` are generated. Don't open the HTML files directly via `file://`: the JavaScript modules and media access need a server. Microphone and camera only work on localhost or HTTPS, after explicit permission.
 
 ## Pages
 
@@ -81,7 +82,7 @@ Browser tests use `/usr/bin/chromium`. Set `CHROMIUM_PATH` for a different path,
 
 `shared/study.css` holds the shared styles. Colors, typography, and spacing live in `shared/tokens.css`. Exercise-specific styles stay in each module's own directory.
 
-Navigation is assembled by `shared/shell.js` from `shared/catalog.js`. The journal uses `shared/progress.js`; modules may keep their own exercise state. Preserve storage keys when changing the data format, or implement a migration.
+Navigation is assembled by `shared/shell.js` from `shared/catalog.js`, which is generated from `shared/catalog.json`, the single source for module titles, tasks, and home cards. The journal uses `shared/progress.js`; modules may keep their own exercise state. Preserve storage keys when changing the data format, or implement a migration.
 
 To contribute, create a branch, implement the change, and run the affected tests. Changes to shared components should pass `npm test` and `npm run test:browser`. Use `npm run test:visual` to check the flow between pages on desktop and emulated mobile.
 
@@ -93,7 +94,7 @@ Available at https://pedrosatin.github.io/guitar-study/.
 
 GitHub Actions publishes automatically on every push to `main`. You can also run the "Deploy GitHub Pages" workflow manually. The repository is public; the deployed site and its runtime files are public as well.
 
-The `python3 scripts/package-site.py` script prepares `_site/` with only the tracked application files, from `index.html`, `shared/`, and `poc/`. There's no build step, backend, or database on the server. To add new assets, commit them to Git and check the extensions accepted by the script. The `_site/` directory is generated and gitignored.
+The `python3 scripts/package-site.py` script prepares `_site/` with only the tracked application files, from `index.html`, `shared/`, and `poc/`. It also generates `shared/catalog.js` and fills the `{{module-cards}}` marker in `index.html` from `shared/catalog.json`; `npm run dev` does the same on the fly, so a plain static server over the repository root is not enough. There's no backend or database on the server. To add new assets, commit them to Git and check the extensions accepted by the script. The `_site/` directory is generated and gitignored.
 
 GitHub Pages provides HTTPS. Microphone and camera remain subject to browser permission. Progress stays in each person's browser; records made on localhost are not transferred to the published site.
 

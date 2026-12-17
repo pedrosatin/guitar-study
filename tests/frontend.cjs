@@ -35,7 +35,11 @@ function contrast(a, b) {
       assert.equal(await page.locator('main').evaluate(el => el === document.activeElement), true);
       await menu.click();
       assert.equal(await menu.getAttribute('aria-expanded'), 'true');
-      const outsideInert = () => page.locator('body > main, body > aside, body > footer, body > .study-skip').evaluateAll(els => els.map(el => el.inert));
+      const outsideInert = async () => {
+        const values = await page.locator('body > main, body > aside, body > footer, body > .study-skip').evaluateAll(els => els.map(el => el.inert));
+        assert.ok(values.length > 0, `${route}: there is content outside the menu`);
+        return values;
+      };
       assert.ok((await outsideInert()).every(Boolean), `${route}: content behind open menu is inert`);
       const currentNavigation = await links.locator('a').evaluateAll(els => els.map(el => ({text: el.textContent, href: el.getAttribute('href')})));
       if (!navigation) navigation = currentNavigation;
@@ -53,10 +57,19 @@ function contrast(a, b) {
       assert.equal(await links.isVisible(), false, `${route}: outside click closes menu`);
       assert.ok(!(await outsideInert()).some(Boolean), `${route}: outside click restores content`);
       await menu.click();
+      await page.evaluate(() => document.addEventListener('click', event => event.preventDefault(), {capture: true, once: true}));
+      await links.locator('a').first().click();
+      assert.equal(await links.isVisible(), false, `${route}: menu link click closes menu`);
+      assert.ok(!(await outsideInert()).some(Boolean), `${route}: menu link click restores content`);
+      await menu.click();
       await page.setViewportSize({width: 1440, height: 900});
       await page.waitForFunction(() => !document.querySelector('body > main').inert);
       assert.ok(!(await outsideInert()).some(Boolean), `${route}: desktop layout restores content`);
       await page.setViewportSize({width: 320, height: 900});
+      await page.waitForFunction(() => document.querySelector('#study-navigation-links').hidden);
+      assert.equal(await menu.getAttribute('aria-expanded'), 'false', `${route}: compact layout returns with menu closed`);
+      assert.equal(await links.isVisible(), false, `${route}: compact layout returns with links hidden`);
+      assert.ok(!(await outsideInert()).some(Boolean), `${route}: compact layout returns with active content`);
       for (const width of [320, 768, 1024, 1440]) {
         await page.setViewportSize({width, height: 960});
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `${route}: overflow at ${width}`);
@@ -107,9 +120,18 @@ function contrast(a, b) {
       assert.equal(await page.locator('#stage').isVisible(), false);
     }
     // Modal must also disable the new navigation, and restore it when closed.
+    await page.setViewportSize({width: 320, height: 960});
     await page.goto(`${base}/poc/m8-lesson-curator/`);
     await page.locator('#continue-lesson').click();
     assert.equal(await page.locator('nav.study-navigation').evaluate(el => el.inert), true);
+    for (const width of [1440, 320]) {
+      await page.setViewportSize({width, height: 960});
+      await page.waitForFunction(hidden => document.querySelector('#study-navigation-links').hidden === hidden, width < 1200);
+      for (const selector of ['body > main', 'nav.study-navigation']) {
+        assert.equal(await page.locator(selector).evaluate(el => el.inert), true, `m8-lesson-curator: modal keeps ${selector} inert at ${width}`);
+      }
+    }
+    await page.setViewportSize({width: 1440, height: 960});
     await page.keyboard.press('Escape');
     assert.equal(await page.locator('nav.study-navigation').evaluate(el => el.inert), false);
     await page.emulateMedia({reducedMotion: 'reduce'});

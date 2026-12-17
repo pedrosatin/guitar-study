@@ -14,11 +14,12 @@ cd guitar-study
 With Python 3 installed, run:
 
 ```sh
-python3 -m http.server 4173 --bind 127.0.0.1
+npm run dev
 ```
 
-Open http://127.0.0.1:4173/. You can also run `npm run dev`.
-Don't open the HTML files directly via `file://`: the JavaScript modules and media access need a server. Microphone and camera only work on localhost or HTTPS, after explicit permission.
+Or directly: `python3 scripts/package-site.py --serve`. This generates `shared/catalog.js` and the home cards from `shared/catalog.json`, then serves the site at http://127.0.0.1:4173/.
+
+A plain static server (`python3 -m http.server`) on the repo root no longer works: it would deliver the `{{module-cards}}` placeholder and 404 on `shared/catalog.js`. The single source for module titles, tags and card descriptions is `shared/catalog.json` — edit it there; `index.html` and `catalog.js` are generated. Don't open the HTML files directly via `file://`: the JavaScript modules and media access need a server. Microphone and camera only work on localhost or HTTPS, after explicit permission.
 
 ## Pages
 

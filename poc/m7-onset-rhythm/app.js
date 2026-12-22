@@ -142,10 +142,7 @@ $('mode').addEventListener('change', () => {
 });
 $('toggle').addEventListener('click', () => {
   if (['requesting', 'calibrating', 'listening'].includes(micState)) microphone.stop();
-  else {
-    if (phase !== 'done') newAttempt();
-    microphone.start({sensitivity:Number($('sens').value), noiseGate:Number($('gate').value)});
-  }
+  else { newAttempt(); microphone.start({sensitivity:Number($('sens').value), noiseGate:Number($('gate').value)}); }
 });
 $('sens').addEventListener('input', () => { $('sensVal').textContent = Number($('sens').value).toFixed(1); microphone.setSensitivity(Number($('sens').value)); newAttempt(); });
 $('gate').addEventListener('input', () => { $('gateVal').textContent = Number($('gate').value).toFixed(3); microphone.setNoiseGate(Number($('gate').value)); newAttempt(); });

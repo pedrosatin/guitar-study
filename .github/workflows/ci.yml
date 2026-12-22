@@ -30,6 +30,6 @@ jobs:
           CHROMIUM_PATH: /usr/bin/google-chrome
         run: |
           python3 scripts/package-site.py --serve >/dev/null &
-          curl --silent --retry 10 --retry-connrefused --retry-delay 1 --output /dev/null http://127.0.0.1:4173/
+          curl --fail --silent --show-error --retry 10 --retry-connrefused --retry-delay 1 --output /dev/null http://127.0.0.1:4173/
           node tests/chord-drill.cjs
           node tests/onset-page.cjs

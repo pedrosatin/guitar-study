@@ -118,7 +118,6 @@ select {
 }
 
 .checked-strings li {
-  border-left: 3px solid var(--border);
   margin: 0px;
   padding: 0.5rem;
 }

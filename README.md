@@ -44,7 +44,7 @@ The journal records minutes you enter and your notes. Completing the full 60-sec
 
 Data stays in this browser's and this origin's local storage. Clearing site data erases progress. The panel exports goal and journal data as JSON; quiz results, Fundamentals self-assessments, chord-change records, and lesson completion have their own storage and are not included in that export. There is no cross-device sync or import.
 
-Audio and video are processed on-device. The camera only opens on the student's action. Hand landmarks use MediaPipe, downloaded from jsDelivr and Google on demand. If the download fails, the mirror and manual marking still work.
+Audio and video are processed on-device. The camera only opens on the student's action. Hand landmarks use MediaPipe Vision Tasks (Apache-2.0), served from the site itself, with the `.task` hand model downloaded from Google on demand. If the download fails, the mirror and manual marking still work.
 
 ## Current limitations
 
@@ -94,7 +94,7 @@ Available at https://pedrosatin.github.io/guitar-study/.
 
 GitHub Actions publishes automatically on every push to `main`. You can also run the "Deploy GitHub Pages" workflow manually. The repository is public; the deployed site and its runtime files are public as well.
 
-The `python3 scripts/package-site.py` script prepares `_site/` with only the tracked application files, from `index.html`, `shared/`, and `poc/`. It also generates `shared/catalog.js` and fills the `{{module-cards}}` marker in `index.html` from `shared/catalog.json`; `npm run dev` does the same on the fly, so a plain static server over the repository root is not enough. There's no backend or database on the server. To add new assets, commit them to Git and check the extensions accepted by the script. The `_site/` directory is generated and gitignored.
+The `python3 scripts/package-site.py` script prepares `_site/` with only the tracked application files, from `index.html`, `shared/`, and `poc/`, plus the pinned `@mediapipe/tasks-vision` runtime files installed via `npm ci --ignore-scripts`. It also generates `shared/catalog.js` and fills the `{{module-cards}}` marker in `index.html` from `shared/catalog.json`; `npm run dev` does the same on the fly, so a plain static server over the repository root is not enough. There's no backend or database on the server. To add new assets, commit them to Git and check the extensions accepted by the script. The `_site/` directory is generated and gitignored.
 
 GitHub Pages provides HTTPS. Microphone and camera remain subject to browser permission. Progress stays in each person's browser; records made on localhost are not transferred to the published site.
 

@@ -14,8 +14,39 @@ import sys
 ROOT = Path(__file__).resolve().parent.parent
 DESTINATION = ROOT / "_site"
 EXTENSIONS = {".html", ".css", ".js", ".json", ".svg", ".png", ".jpg", ".webp", ".woff2", ".mp3", ".wav", ".bin", ".txt"}
+MEDIAPIPE_SOURCE = ROOT / "node_modules/@mediapipe/tasks-vision"
+MEDIAPIPE_DEST_PREFIX = Path("shared/vendor/mediapipe")
+MEDIAPIPE_EXTENSIONS = {".mjs", ".js", ".wasm"}
+MEDIAPIPE_FILES = (
+    "vision_bundle.mjs",
+    "wasm/vision_wasm_internal.js",
+    "wasm/vision_wasm_internal.wasm",
+    "wasm/vision_wasm_nosimd_internal.js",
+    "wasm/vision_wasm_nosimd_internal.wasm",
+)
+MEDIAPIPE_LICENSE = MEDIAPIPE_DEST_PREFIX / "LICENSE.txt"
 CSS_IMPORT_RE = re.compile(r"""^\s*@import\s+(?:url\(\s*(['"]?)([^'")]+)\1\s*\)|(['"])([^'"]+)\3)\s*;\s*$""", re.MULTILINE)
 CARDS_MARKER = "{{module-cards}}"
+
+
+def mediapipe_files() -> dict[str, Path]:
+    missing: list[str] = []
+    resolved: dict[str, Path] = {}
+    for rel in MEDIAPIPE_FILES:
+        source = MEDIAPIPE_SOURCE / rel
+        if source.suffix not in MEDIAPIPE_EXTENSIONS:
+            raise ValueError(f"Disallowed MediaPipe file extension: {rel}")
+        if not source.is_file():
+            missing.append(str(source.relative_to(ROOT)))
+            continue
+        if source.is_symlink():
+            raise ValueError(f"Symbolic links are not supported: {source.relative_to(ROOT)}")
+        resolved[(MEDIAPIPE_DEST_PREFIX / rel).as_posix()] = source
+    if missing:
+        raise FileNotFoundError(
+            "Missing MediaPipe runtime files (run `npm ci --ignore-scripts`): " + ", ".join(missing)
+        )
+    return resolved
 
 
 def load_catalog() -> list[dict]:
@@ -49,16 +80,36 @@ GENERATED = {"index.html": render_index, "shared/catalog.js": render_catalog_scr
 
 
 class SourceHandler(SimpleHTTPRequestHandler):
+    extensions_map = {
+        **SimpleHTTPRequestHandler.extensions_map,
+        ".mjs": "text/javascript",
+        ".wasm": "application/wasm",
+    }
+
     def send_head(self):
         name = urlsplit(self.path).path.lstrip("/") or "index.html"
-        if name not in GENERATED:
-            return super().send_head()
-        body = GENERATED[name]().encode()
-        self.send_response(200)
-        self.send_header("Content-Type", self.guess_type(name))
-        self.send_header("Content-Length", str(len(body)))
-        self.end_headers()
-        return BytesIO(body)
+        if name in GENERATED:
+            body = GENERATED[name]().encode()
+            self.send_response(200)
+            self.send_header("Content-Type", self.guess_type(name))
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            return BytesIO(body)
+        vendor_prefix = f"{MEDIAPIPE_DEST_PREFIX.as_posix()}/"
+        if name.startswith(vendor_prefix):
+            rel = name.removeprefix(vendor_prefix)
+            if rel in MEDIAPIPE_FILES:
+                source = MEDIAPIPE_SOURCE / rel
+                if not source.is_file() or source.is_symlink():
+                    self.send_error(404, f"Missing MediaPipe asset: {rel} (run npm ci)")
+                    return None
+                handle = source.open("rb")
+                self.send_response(200)
+                self.send_header("Content-Type", self.guess_type(name))
+                self.send_header("Content-Length", str(source.stat().st_size))
+                self.end_headers()
+                return handle
+        return super().send_head()
 
 
 def serve():
@@ -114,6 +165,10 @@ def main():
         if source.suffix == ".css":
             bundled_css[source.resolve()] = bundle_css(source, tracked_resolved, inlined=inlined_css)
 
+    vendor_files = mediapipe_files()
+    if not (ROOT / MEDIAPIPE_LICENSE).is_file():
+        raise FileNotFoundError(f"Missing MediaPipe license file: {MEDIAPIPE_LICENSE.as_posix()}")
+
     if DESTINATION.exists():
         shutil.rmtree(DESTINATION)
     DESTINATION.mkdir()
@@ -128,6 +183,16 @@ def main():
             target.write_text(bundled_css[resolved], encoding="utf-8")
         else:
             shutil.copyfile(source, target)
+        count += 1
+    for rel_dest, source in vendor_files.items():
+        target = DESTINATION / rel_dest
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(source, target)
+        count += 1
+    license_target = DESTINATION / MEDIAPIPE_LICENSE
+    if not license_target.is_file():
+        license_target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(ROOT / MEDIAPIPE_LICENSE, license_target)
         count += 1
     for name, render in GENERATED.items():
         (DESTINATION / name).write_text(render(), encoding="utf-8")

@@ -78,7 +78,7 @@
 .study-app .modal { max-width: 1120px; background: var(--study-bg); }
 .study-app .modal-body { gap: 24px; }
 .study-app .modal-body .col { min-width: 0; }
-.study-app .modal-body .lesson-guide { padding: 20px; border-left: 3px solid var(--study-accent); background: var(--study-panel); }
+.study-app .modal-body .lesson-guide { padding: 20px; background: var(--study-panel); }
 .study-app .modal-head { padding: 24px; }
 .study-app .modal-head .title { font: 500 1.75rem/1.2 var(--study-display); }
 .study-app .modal-footer { padding: 0 24px 24px; }

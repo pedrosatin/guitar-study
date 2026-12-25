@@ -8,7 +8,7 @@
   },
   "scripts": {
     "dev": "python3 scripts/package-site.py --serve",
-    "test": "node --test tests/progress.test.cjs tests/metronome.cjs && node tests/audio.cjs",
+    "test": "node --test tests/progress.test.cjs tests/metronome.cjs tests/mediapipe-host.test.cjs && node tests/audio.cjs",
     "test:browser": "node tests/browser.cjs && node tests/foundations.cjs && node tests/learning.cjs && node tests/chord-drill.cjs && node tests/chords-page.cjs && node tests/rhythm-page.cjs && node tests/tuner-page.cjs && node tests/vision.cjs && node tests/mirror-page.cjs && node tests/camera-lifecycle.cjs && node tests/map-page.cjs && node tests/map-camera.cjs && node tests/onset-page.cjs && node tests/rhythm-microphone.cjs && node tests/plan-page.cjs && node tests/frontend.cjs && node tests/mediapipe-sri.test.cjs",
     "test:visual": "node tests/frontend.cjs && node tests/visual-journey.cjs",
     "test:a11y": "node tests/accessibility.cjs",
@@ -17,6 +17,7 @@
     "test:transcriber": "node --test tests/tablature.test.cjs && node tests/transcription.cjs && node tests/transcription-lifecycle.cjs"
   },
   "devDependencies": {
+    "@mediapipe/tasks-vision": "0.10.14",
     "@spotify/basic-pitch": "1.0.1",
     "@tensorflow/tfjs": "3.21.0",
     "esbuild": "0.25.12",

@@ -5,7 +5,7 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
   const base = process.env.TEST_BASE_URL || 'http://127.0.0.1:4173';
   try {
     const context = await browser.newContext({permissions:['camera']});
-    await context.route('https://cdn.jsdelivr.net/**',route=>route.fulfill({contentType:'text/javascript',body:`
+    await context.route('**/shared/vendor/mediapipe/vision_bundle.mjs',route=>route.fulfill({contentType:'text/javascript',body:`
       export const FilesetResolver={forVisionTasks:async()=>({})};
       export const HandLandmarker={createFromOptions:async()=>({close(){},detectForVideo(){return {landmarks:[]}}})};
     `}));

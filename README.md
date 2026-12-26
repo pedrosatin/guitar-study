@@ -1,44 +1,39 @@
 # Guitar Study
 
-A static application for learning and practicing guitar. The home panel brings together nine modules, a suggested 15-minute routine, a daily goal, and a practice journal. The project uses plain HTML, CSS, and JavaScript, with no framework. The files needed to run it are already included in the repository.
+A free practice companion for people starting guitar. It gives you a 15-minute routine, nine short modules and a journal, and it runs in the browser with no account.
 
-## Running it
+**[Start practicing](https://pedrosatin.github.io/guitar-study/)**. The interface is in Brazilian Portuguese.
 
-Clone the repository and enter the folder:
+<img src=".github/readme/home.png" alt="Home panel with the 15-minute routine and the daily goal">
 
-```sh
-git clone https://github.com/pedrosatin/guitar-study.git
-cd guitar-study
-```
+- **Know what to do today.** The home panel suggests a 15-minute routine and tracks your daily goal.
+- **Tune and keep time with the microphone.** The tuner checks one string at a time, and rhythm training measures your speed and consistency.
+- **Watch your own hands.** The practice mirror uses the camera, if you want it, to review chord changes.
+- **Turn a recording into tablature.** An experimental module transcribes up to 30 seconds and exports TXT or MIDI.
+- **Your practice stays with you.** Audio and video are processed on the device, and the journal lives in this browser.
 
-With Python 3 installed, run:
+> [!NOTE]
+> The tuner, camera and transcription are study aids and can be wrong. They do not judge posture, finger pressure or whether a chord is correct. Clearing the site's data erases your progress.
 
-```sh
-npm run dev
-```
-
-Or directly: `python3 scripts/package-site.py --serve`. This generates `shared/catalog.js` and the home cards from `shared/catalog.json`, then serves the site at http://127.0.0.1:4173/.
-
-A plain static server (`python3 -m http.server`) on the repo root no longer works: it would deliver the `{{module-cards}}` placeholder and 404 on `shared/catalog.js`. The single source for module titles, tags and card descriptions is `shared/catalog.json` — edit it there; `index.html` and `catalog.js` are generated. Don't open the HTML files directly via `file://`: the JavaScript modules and media access need a server. Microphone and camera only work on localhost or HTTPS, after explicit permission.
-
-## Pages
+## Modules
 
 | Page | What to do |
 | --- | --- |
-| [My study](index.html) | Set a daily goal, pick a module, and check/export the journal |
-| [Fundamentals](poc/m1-theory-foundation/index.html) | Follow the first lesson, play an open string and the first fret, check your practice, and answer five questions |
-| [Chords and changes](poc/m2-chords-diagram/index.html) | Form Em and Am, check the strings, switch without a clock, then try a one-minute drill |
-| [Chord sheets and metronome](poc/m3-chordpro-player/index.html) | Count clicks, play Em, and switch between Em/Am with lead-in, pause, and self-assessment |
-| [Tuner](poc/m4-pitch-detect/index.html) | Identify strings and tuning pegs, adjust one string at a time, and follow the six checks |
-| [Practice mirror](poc/m5-mediapipe-mirror/index.html) | Watch five Em/Am switches, check the strings, and review your practice with an optional camera |
-| [Fretboard map](poc/m6-fretdetection-marks/index.html) | Count frets in the diagram, check five positions, and mark references with an optional camera |
-| [Rhythm training](poc/m7-onset-rhythm/index.html) | Practice for 30 seconds with a lead-in, then check speed and consistency by taps or microphone |
-| [Study plan](poc/m8-lesson-curator/index.html) | Organize 5, 10, or 20-minute sessions, resume lessons, and note what to repeat |
-| [Audio to tablature](poc/m9-audio-tabs/index.html) | Open or record audio, transcribe up to 30 seconds, review note positions, and export TXT/MIDI |
+| [My study](https://pedrosatin.github.io/guitar-study/) | Set a daily goal, pick a module, and check/export the journal |
+| [Fundamentals](https://pedrosatin.github.io/guitar-study/poc/m1-theory-foundation/) | Follow the first lesson, play an open string and the first fret, check your practice, and answer five questions |
+| [Chords and changes](https://pedrosatin.github.io/guitar-study/poc/m2-chords-diagram/) | Form Em and Am, check the strings, switch without a clock, then try a one-minute drill |
+| [Chord sheets and metronome](https://pedrosatin.github.io/guitar-study/poc/m3-chordpro-player/) | Count clicks, play Em, and switch between Em/Am with lead-in, pause, and self-assessment |
+| [Tuner](https://pedrosatin.github.io/guitar-study/poc/m4-pitch-detect/) | Identify strings and tuning pegs, adjust one string at a time, and follow the six checks |
+| [Practice mirror](https://pedrosatin.github.io/guitar-study/poc/m5-mediapipe-mirror/) | Watch five Em/Am switches, check the strings, and review your practice with an optional camera |
+| [Fretboard map](https://pedrosatin.github.io/guitar-study/poc/m6-fretdetection-marks/) | Count frets in the diagram, check five positions, and mark references with an optional camera |
+| [Rhythm training](https://pedrosatin.github.io/guitar-study/poc/m7-onset-rhythm/) | Practice for 30 seconds with a lead-in, then check speed and consistency by taps or microphone |
+| [Study plan](https://pedrosatin.github.io/guitar-study/poc/m8-lesson-curator/) | Organize 5, 10, or 20-minute sessions, resume lessons, and note what to repeat |
+| [Audio to tablature](https://pedrosatin.github.io/guitar-study/poc/m9-audio-tabs/) | Open or record audio, transcribe up to 30 seconds, review note positions, and export TXT/MIDI |
 
 Start with Fundamentals and the Study plan. Use the tuner before playing, and practice changes at a tempo where you can keep the sound clean.
 
-## Progress and privacy
+<details>
+<summary>What is saved, what is exported and what the camera downloads</summary>
 
 The journal records minutes you enter and your notes. Completing the full 60-second drill in Chords and changes adds a minute automatically when you save the result, so avoid logging that same minute again in the form at the bottom of the page.
 
@@ -46,7 +41,10 @@ Data stays in this browser's and this origin's local storage. Clearing site data
 
 Audio and video are processed on-device. The camera only opens on the student's action. Hand landmarks use MediaPipe Vision Tasks (Apache-2.0), served from the site itself, with the `.task` hand model downloaded from Google on demand. If the download fails, the mirror and manual marking still work.
 
-## Current limitations
+</details>
+
+<details>
+<summary>Known limits of each module</summary>
 
 - Reference sounds are synthesized.
 - The tuner analyzes a single isolated note. Chords, noise, and harmonics can produce wrong readings.
@@ -56,7 +54,31 @@ Audio and video are processed on-device. The camera only opens on the student's 
 - Clean sound and exercise completion rely on self-assessment.
 - Tests with simulated media don't prove accuracy with a real instrument.
 
-## Tests
+</details>
+
+## Run it locally
+
+With Python 3 and npm installed:
+
+```sh
+git clone https://github.com/pedrosatin/guitar-study.git
+cd guitar-study
+npm run dev
+```
+
+The site opens at http://127.0.0.1:4173/.
+
+<details>
+<summary>Why a plain static server is not enough</summary>
+
+Or directly: `python3 scripts/package-site.py --serve`. This generates `shared/catalog.js` and the home cards from `shared/catalog.json`, then serves the site at http://127.0.0.1:4173/.
+
+A plain static server (`python3 -m http.server`) on the repo root no longer works: it would deliver the `{{module-cards}}` placeholder and 404 on `shared/catalog.js`. The single source for module titles, tags and card descriptions is `shared/catalog.json`; edit it there; `index.html` and `catalog.js` are generated. Don't open the HTML files directly via `file://`: the JavaScript modules and media access need a server. Microphone and camera only work on localhost or HTTPS, after explicit permission.
+
+</details>
+
+<details>
+<summary>Tests</summary>
 
 Use Node.js 20 or later and npm for the test tooling. The app itself runs on the files already included in the repo. The transcriber has a generated JavaScript bundle and a local model.
 
@@ -73,7 +95,10 @@ npm run test:zoom
 
 Browser tests use `/usr/bin/chromium`. Set `CHROMIUM_PATH` for a different path, or `TEST_BASE_URL` for a different server. Screenshots are saved to `test-results/`.
 
-## Structure and development
+</details>
+
+<details>
+<summary>Project structure and how to contribute code</summary>
 
 - `index.html`: the panel, goal, and practice history.
 - `poc/`: nine independent modules, each with its own HTML, styles, scripts, and assets.
@@ -88,7 +113,10 @@ To contribute, create a branch, implement the change, and run the affected tests
 
 Tests use disposable browser profiles. Audio and camera are exercised with synthetic data; accuracy with a real instrument and clarity of the instructions still need validation with real people.
 
-## Deploy
+</details>
+
+<details>
+<summary>Deployment to GitHub Pages</summary>
 
 Available at https://pedrosatin.github.io/guitar-study/.
 
@@ -98,7 +126,10 @@ The `python3 scripts/package-site.py` script prepares `_site/` with only the tra
 
 GitHub Pages provides HTTPS. Microphone and camera remain subject to browser permission. Progress stays in each person's browser; records made on localhost are not transferred to the published site.
 
-## Experimental transcription
+</details>
+
+<details>
+<summary>Transcription engine: licenses, limits and how to rebuild it</summary>
 
 The `poc/m9-audio-tabs/` module uses Basic Pitch 1.0.1 and TensorFlow.js 3.21.0, both under the Apache-2.0 license. `engine.js` and `model/` are served by the site itself, only when an analysis starts. Execution runs in JavaScript on the CPU inside a Web Worker, with no WebAssembly and no audio sent anywhere. Each analysis terminates the worker afterward to free the model and its tensors.
 
@@ -116,14 +147,10 @@ Accepted files depend on the browser's codecs, up to 20 MB and 5 minutes. Analys
 
 `tablature.js` suggests positions in standard tuning, avoids stacking overlapping notes on one string, and leaves unplaceable notes available for review. Conflicting manual changes are flagged. The review view lets you change string/fret and delete notes; it doesn't support inserting notes or editing pitch/duration. TXT export shows seconds without rhythmic notation; MIDI preserves detected timing without inferring measures or playing technique. Full-band audio doesn't go through instrument separation.
 
+</details>
+
 ## Contributing
 
 Report problems and suggest improvements at https://github.com/pedrosatin/guitar-study/issues.
 
-## Author
-
-Criado por [@pedrosatin](https://github.com/pedrosatin)
-
-## License
-
-MIT. See [LICENSE](LICENSE).
+Made by [@pedrosatin](https://github.com/pedrosatin). MIT, see [LICENSE](LICENSE).

@@ -74,12 +74,15 @@
     document.getElementById("next-guidance").textContent = allDone ? "Você concluiu as cinco aulas. Escolha uma para revisar ou pratique a troca que anotou como difícil." : "Retome a última aula incompleta. Confira os objetivos dentro dela para avançar.";
     document.querySelectorAll("#cards .card").forEach(card => {
       const lesson = lessons.find(item => item.id === card.dataset.id);
+      const meta = card.querySelector(".meta");
       const status = card.querySelector(".status");
       if (isComplete(lesson.id)) {
+        meta.hidden = false;
         status.hidden = false;
         status.className = "status done";
         status.textContent = "✓ completo";
       } else {
+        meta.hidden = true;
         status.hidden = true;
         status.className = "status";
         status.textContent = "";

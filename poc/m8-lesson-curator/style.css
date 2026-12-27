@@ -15,8 +15,6 @@
 .chip.none { color: var(--muted); }
 .status { font-size: .875rem; display: inline-flex; align-items: center; gap: 8px; }
 .status.done { color: var(--ok); }
-.status.todo { color: var(--muted); }
-.status.locked { color: var(--warn); }
 .modal-backdrop { position: fixed; inset: 0; background: #000b; display: none; align-items: stretch; justify-content: center; z-index: 100; padding: 12px; }
 .modal-backdrop.open { display: flex; }
 .modal { border: 1px solid var(--border); border-radius: 12px; width: 100%; max-height: calc(100dvh - 24px); overflow-y: auto; display: flex; flex-direction: column; }

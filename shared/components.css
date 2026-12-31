@@ -47,7 +47,7 @@ body.study-app {
   color: var(--study-ink);
 }
 @media (hover: hover) and (pointer: fine) {
-  .study-app :is(button, .btn, .study-action):hover:not(:disabled) { background: var(--study-hover); }
+  .study-app :is(button, .btn, .study-action):hover:not(:disabled, .playing, [aria-pressed="true"]) { background: var(--study-hover); }
   .study-app :is(button.primary, .btn.primary, .study-action, #play-btn, #start-drill, #start, #toggle, .study-log button):hover:not(:disabled) { background: var(--study-accent-hover); }
 }
 .study-app :is(button, input, select):disabled { opacity: .5; cursor: default; }

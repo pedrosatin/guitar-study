@@ -7,12 +7,13 @@
 <script defer src="../../shared/catalog.js"></script><script defer src="../../shared/progress.js"></script><script defer src="../../shared/navigation.js"></script>
 <script defer src="../../shared/practice-log.js"></script>
 <script defer src="../../shared/shell.js"></script>
-<link rel="stylesheet" href="../../shared/study.css">
+<link rel="preload" href="../../shared/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../shared/study.css">
 </head>
 <body class="study-app study-module" data-module="m7">
   <a class="study-skip" href="#study-content">Pular para o exercício</a>
   <nav class="study-shell study-navigation" aria-label="Módulos de estudo">
-    <a class="study-brand" href="../../" aria-label="Violão / Meu estudo"><span class="brand-symbol" aria-hidden="true">v.</span><span>Violão</span></a>
+    <a class="study-brand" href="../../" aria-label="Violão / Meu estudo"><img class="brand-symbol" src="../../favicon.svg" width="40" height="40" alt=""><span>Violão</span></a>
     <button class="study-menu-toggle" type="button" aria-controls="study-navigation-links" aria-expanded="false" disabled>Menu</button>
     <div id="study-navigation-links" class="study-links" hidden></div>
   </nav>
@@ -36,14 +37,14 @@
 <label for="sens">Filtro de ruído: <output id="sensVal">2.5</output></label><input id="sens" type="range" min="0.5" max="6" step="0.1" value="2.5">
 <label for="gate">Volume mínimo: <output id="gateVal">0.012</output></label><input id="gate" type="range" min="0.002" max="0.10" step="0.002" value="0.012">
 <p>Se a permissão falhar, confira o acesso ao microfone no navegador. Feche outro aplicativo que esteja usando o dispositivo. Abra a ferramenta em HTTPS ou localhost. Você pode escolher outra forma de praticar acima.</p></details></div>
-<div class="practice-panel"><div class="pulse-row"><span id="pulse" aria-label="Contagem visual do pulso">—</span><div><p id="round-status" role="status" aria-atomic="true">Pronto para começar.</p><p id="remaining">30 segundos de prática após a preparação.</p></div></div>
+<div class="practice-panel"><div class="pulse-row"><span id="pulse" class="empty" aria-label="Contagem visual do pulso">—</span><div><p id="round-status" role="status" aria-atomic="true">Pronto para começar.</p><p id="remaining">30 segundos de prática após a preparação.</p></div></div>
 <div class="controls"><button id="visual-toggle" class="primary" type="button">Iniciar rodada de 30 s</button><button id="stop-round" type="button" disabled>Interromper rodada</button></div>
 <button id="tap" type="button">Marcar batida</button><p id="tap-help" class="hint">Experimente três toques espaçados antes da rodada, se quiser. A medição será zerada ao iniciar.</p></div>
 </section>
-<section aria-labelledby="result-title" class="study-half"><h2 id="result-title">3. Confira e escolha o próximo passo</h2><div class="reading"><div><strong id="bpm">—</strong><span> BPM medidos</span></div><p>Batidas medidas: <b id="onsetCount">0</b> <span id="dot" aria-hidden="true"></span></p></div>
+<section aria-labelledby="result-title" class="study-half"><h2 id="result-title">3. Confira e escolha o próximo passo</h2><div class="reading"><div><strong id="bpm" class="empty">—</strong><span> BPM medidos</span></div><p>Batidas medidas: <b id="onsetCount">0</b> <span id="dot" aria-hidden="true"></span></p></div>
 <p id="practice-result" role="status" aria-atomic="true">Marque pelo menos três batidas para medir.</p>
 <p class="hint">A estimativa usa os últimos oito intervalos. Ela compara velocidade e regularidade, sem dizer se cada batida coincidiu com o número na tela. Microfone, ruídos e atraso do aparelho podem alterar o resultado.</p>
-<details><summary>Ver os intervalos medidos</summary><p>Barras de alturas parecidas indicam intervalos parecidos. Uma barra mais alta representa mais tempo entre duas batidas. A linha dourada mostra o intervalo esperado na velocidade escolhida.</p><svg id="hist" viewBox="0 0 640 160" role="img" aria-label="Intervalos entre as últimas batidas"><g id="bars"></g><line id="target-line" x1="0" x2="640" stroke="#e6b566" stroke-dasharray="6 4"/></svg><p id="intervalInfo">Ainda sem intervalos.</p></details>
+<details><summary>Ver os intervalos medidos</summary><p>Barras de alturas parecidas indicam intervalos parecidos. Uma barra mais alta representa mais tempo entre duas batidas. A linha dourada mostra o intervalo esperado na velocidade escolhida.</p><svg id="hist" viewBox="0 0 640 160" role="img" aria-label="Intervalos entre as últimas batidas"><g id="bars"></g><line id="target-line" x1="0" x2="640" stroke="var(--accent)" stroke-dasharray="6 4"/></svg><p id="intervalInfo">Ainda sem intervalos.</p></details>
 <button id="reset" type="button">Zerar medição</button>
 <div id="review" hidden><h3>Como foi para você?</h3><label><input type="checkbox"> Consegui continuar a contagem sem parar na volta ao 1.</label><label><input type="checkbox"> Fiz um movimento por pulso, com a mão confortável.</label><p>Se perdeu a contagem, repita em 50 BPM. Se ficou confortável, repita a mesma velocidade com o violão ou pratique um acorde em <a href="../m3-chordpro-player/">Cifras e metrônomo</a>.</p><p>A conclusão indica que o tempo terminou. Confira o que você conseguiu fazer antes de avançar.</p></div>
 <p>A rodada e as marcações são apagadas ao recarregar ou sair. Use "Registrar minha prática" no diário para anotar o tempo que praticou e o que deseja repetir; esta rodada não salva minutos automaticamente.</p>

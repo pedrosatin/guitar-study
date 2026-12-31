@@ -34,20 +34,20 @@
       svg.appendChild(el("line", {
         x1: PAD_X, y1: PAD_TOP + f * FRET_GAP,
         x2: W - PAD_X, y2: PAD_TOP + f * FRET_GAP,
-        stroke: "#8b93a7", "stroke-width": "1"
+        stroke: "var(--muted)", "stroke-width": "1"
       }));
     }
     svg.appendChild(el("rect", {
       x: PAD_X - 2, y: PAD_TOP - 4,
       width: GRID_W + 4, height: 4,
-      fill: "#7aa2f7"
+      fill: "var(--accent)"
     }));
 
     for (let s = 0; s < NUM_STRINGS; s++) {
       svg.appendChild(el("line", {
         x1: xForString(s), y1: PAD_TOP,
         x2: xForString(s), y2: H - PAD_BOTTOM,
-        stroke: "#8b93a7", "stroke-width": "1"
+        stroke: "var(--muted)", "stroke-width": "1"
       }));
     }
 
@@ -58,19 +58,19 @@
       if (fret === "x" || fret === "X") {
         svg.appendChild(el("text", {
           x: cx, y: PAD_TOP - 8,
-          fill: "#8b93a7", "font-size": "11",
+          fill: "var(--muted)", "font-size": "11",
           "text-anchor": "middle",
           "font-family": "sans-serif"
         })).textContent = "X";
       } else if (fret === 0) {
         svg.appendChild(el("circle", {
           cx: cx, cy: PAD_TOP - 8, r: 5,
-          fill: "none", stroke: "#8b93a7", "stroke-width": "1.5"
+          fill: "none", stroke: "var(--muted)", "stroke-width": "1.5"
         }));
       } else {
         svg.appendChild(el("circle", {
           cx: cx, cy: yForFret(fret),
-          r: 6, fill: "#7aa2f7"
+          r: 6, fill: "var(--accent)"
         }));
       }
     }

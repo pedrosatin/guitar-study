@@ -31,8 +31,6 @@ input[type="checkbox"] {
 }
 
 .practice-panel {
-  border-radius: 8px;
-  padding: 1rem;
   margin-top: 1rem;
 }
 
@@ -44,7 +42,9 @@ input[type="checkbox"] {
 }
 
 #pulse {
-  font-size: 4rem;
+  font-size: 6.5rem;
+  font-weight: 750;
+  letter-spacing: -0.04em;
   line-height: 1;
   min-width: 1.2em;
   text-align: center;
@@ -59,12 +59,17 @@ input[type="checkbox"] {
 #tap {
   width: 100%;
   margin-top: 1rem;
-  min-height: 64px;
+  min-height: 112px;
+  font-size: 1.25rem;
+  border-radius: 16px;
   touch-action: manipulation;
 }
 
 #bpm {
-  font-size: 2.5rem;
+  font-size: 4.5rem;
+  font-weight: 750;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
   font-variant-numeric: tabular-nums;
 }
 
@@ -82,11 +87,22 @@ input[type="checkbox"] {
 }
 
 #hist {
-  background: var(--panel); border: 1px solid var(--border);
+  background: var(--bg);
+  border-radius: 12px;
   width: 100%;
   height: 160px;
 }
 
 [hidden] {
   display: none !important;
+}
+
+.reading > div {
+  min-height: 5rem;
+}
+
+:is(#bpm, #pulse).empty {
+  color: var(--muted);
+  font-size: 3rem;
+  font-weight: 400;
 }

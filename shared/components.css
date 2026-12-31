@@ -1,7 +1,7 @@
 /* Shared typography, inputs, panels and feedback. Exercise graphics stay local. */
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
-html { scrollbar-gutter: stable; scroll-padding-top: 24px; background: var(--study-bg); }
+html { scrollbar-gutter: stable; scroll-padding-top: 24px; background: var(--study-bg); -webkit-text-size-adjust: 100%; }
 body.study-app {
   margin: 0;
   background: var(--study-bg);
@@ -9,21 +9,24 @@ body.study-app {
   font: 16px/1.65 var(--study-font);
   min-height: 100vh;
 }
-.study-app h1 { font: 500 clamp(2rem, 3.4vw, 3rem)/1.16 var(--study-display); letter-spacing: -.025em; }
-.study-app h2 { font: 650 1.25rem/1.35 var(--study-font); color: var(--study-text); margin: 0 0 16px; }
+.study-app h1 { font: 750 clamp(2.25rem, 4.6vw, 3.75rem)/1.04 var(--study-font); letter-spacing: -.035em; text-wrap: balance; }
+.study-app h2 { font: 700 1.5rem/1.2 var(--study-font); letter-spacing: -.02em; color: var(--study-text); margin: 0 0 16px; text-wrap: balance; }
 .study-app h3 { font: 650 1.075rem/1.45 var(--study-font); color: var(--study-text); margin: 24px 0 8px; }
-.study-app p { margin: 12px 0; }
+.study-app p { margin: 12px 0; text-wrap: pretty; }
+.study-app main :is(p, li) { max-width: 68ch; }
 .study-app a { color: var(--study-accent); text-underline-offset: 4px; }
 .study-app a:hover { text-decoration-thickness: 2px; }
 .study-app :is(.muted, .hint, .caption, .objetivo) { color: var(--study-muted); }
-.study-app .eyebrow { color: var(--study-accent); font: 650 .75rem/1.5 var(--study-font); letter-spacing: .09em; text-transform: uppercase; }
+.study-app .eyebrow { color: var(--study-accent); font: 600 .9375rem/1.5 var(--study-font); }
 .study-app :is(ol, ul) { padding-left: 24px; }
 .study-app li { margin-block: 8px; }
+.study-app ::marker { font-variant-numeric: normal; }
+.study-app ul:is(.itens, .checked-strings) { padding: 0; }
 .study-app :is(button, input, select, textarea) { font: inherit; max-width: 100%; }
 .study-app :is(button, .btn, .study-action) {
   min-height: 44px;
   padding: 10px 16px;
-  border: 1px solid var(--study-control-border);
+  border: 0;
   border-radius: var(--study-control-radius);
   background: var(--study-raised);
   color: var(--study-text);
@@ -32,17 +35,20 @@ body.study-app {
   text-align: center;
   line-height: 1.4;
   text-decoration: none;
-  transition: background-color 120ms, border-color 120ms;
+  transition: background-color 150ms ease, transform 160ms var(--ease-out);
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
 }
-.study-app :is(button, .btn, .study-action):hover:not(:disabled) { border-color: var(--study-accent); background: #353c31; }
+.study-app :is(button, .btn, .study-action):active:not(:disabled) { transform: scale(.97); }
 .study-app :is(button.primary, .btn.primary, .study-action, #play-btn, #start-drill, #start, #toggle, .study-log button) {
   background: var(--study-accent);
   color: var(--study-ink);
-  border-color: var(--study-accent);
 }
-.study-app :is(button.primary, .btn.primary, .study-action, #play-btn, #start-drill, #start, #toggle, .study-log button):hover:not(:disabled) {
-  background: var(--study-accent-hover);
-  border-color: var(--study-accent-hover);
+@media (hover: hover) and (pointer: fine) {
+  .study-app :is(button, .btn, .study-action):hover:not(:disabled, .playing, [aria-pressed="true"]) { background: var(--study-hover); }
+  .study-app :is(button.primary, .btn.primary, .study-action, #play-btn, #start-drill, #start, #toggle, .study-log button):hover:not(:disabled) { background: var(--study-accent-hover); }
 }
 .study-app :is(button, input, select):disabled { opacity: .5; cursor: default; }
 .study-app :is(input:not([type=checkbox]):not([type=range]), select, textarea) {
@@ -54,29 +60,41 @@ body.study-app {
   border: 1px solid var(--study-control-border);
   border-radius: var(--study-control-radius);
 }
+.study-app select:not([multiple]):not([size]) {
+  appearance: none;
+  padding-right: 40px;
+  background: var(--study-bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23b0b4bb' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E") no-repeat right 14px center;
+}
+.study-app ::file-selector-button { margin-right: 12px; padding: 4px 12px; border: 0; border-radius: 8px; background: var(--study-raised); color: var(--study-text); font: 600 .9375rem/1.4 var(--study-font); cursor: pointer; }
 .study-app textarea { width: 100%; resize: vertical; }
 .study-app input[type=range] { min-height: 44px; accent-color: var(--study-accent); }
 .study-app input[type=checkbox] { width: 20px; height: 20px; flex: none; accent-color: var(--study-accent); }
 .study-app label:has(input[type=checkbox]) { min-height: 44px; }
-.study-app fieldset { min-width: 0; border: 1px solid var(--study-border); border-radius: 8px; }
+.study-app fieldset { min-width: 0; border: 1px solid var(--study-border); border-radius: 12px; }
+.study-app progress { appearance: none; display: block; width: 100%; height: 10px; border: 0; border-radius: 5px; overflow: hidden; background: var(--study-raised); }
+.study-app progress::-webkit-progress-bar { background: var(--study-raised); }
+.study-app progress::-webkit-progress-value { background: var(--study-accent); border-radius: 5px; }
+.study-app progress::-moz-progress-bar { background: var(--study-accent); border-radius: 5px; }
 .study-app :is(.controls, .audio-controls) { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-.study-app summary { min-height: 44px; padding: 12px 0; font-weight: 600; cursor: pointer; }
+.study-app summary { min-height: 44px; padding: 12px 0; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 16px; list-style: none; touch-action: manipulation; }
+.study-app summary::-webkit-details-marker { display: none; }
+.study-app summary::after { content: ""; flex: none; width: 8px; height: 8px; margin-right: 4px; border: solid var(--study-muted); border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); transition: transform 200ms var(--ease-out); }
+.study-app details[open] > summary::after { transform: translateY(2px) rotate(225deg); }
 .study-app details { border-top: 1px solid var(--study-border); margin-block: 16px; }
 .study-app details[open] > summary { color: var(--study-accent); }
 .study-app :is(.practice-panel, .practice-console, .tuner-console, .practice-box, .song-box) {
-  background: var(--study-bg);
-  border: 1px solid var(--study-border);
-  border-radius: 8px;
-  padding: 20px;
+  background: var(--console-bg, var(--study-panel));
+  border: 0;
+  border-radius: 16px;
+  padding: 24px;
 }
-.study-app :is(.practice-panel, .practice-console, .tuner-console) { border-top: 3px solid var(--study-accent); }
 .study-app :is(.practice-panel, .practice-console, .tuner-console) > :first-child { margin-top: 0; }
 .study-app :is(.practice-panel, .practice-console, .tuner-console) > :last-child { margin-bottom: 0; }
 .study-app :focus-visible { outline: 3px solid var(--study-accent-hover); outline-offset: 4px; }
 .study-app .study-skip { position: fixed; top: -150px; left: 16px; z-index: 1000; padding: 16px; color: var(--study-text); background: var(--study-bg); }
 .study-app .study-skip:focus { top: 8px; }
 .study-app > footer { max-width: var(--study-content-width); margin: auto; padding: 24px 32px; color: var(--study-muted); font-size: .875rem; text-align: left; }
-.study-app aside.study-shell { max-width: calc(var(--study-content-width) - 64px); width: calc(100% - 64px); margin: 0 auto 32px; padding: 16px 24px; border: 1px solid var(--study-border); border-radius: var(--study-radius); background: var(--study-panel); }
+.study-app aside.study-shell { max-width: calc(var(--study-content-width) - 64px); width: calc(100% - 64px); margin: 0 auto 32px; padding: 12px 24px; border-radius: var(--study-radius); background: var(--study-panel); }
 .study-shell .study-log { display: grid; grid-template-columns: 140px minmax(0, 1fr) auto; gap: 16px; align-items: end; }
 .study-shell .study-log label { display: block; }
 .study-shell .study-log :is(input, textarea) { display: block; width: 100%; margin-top: 8px; }

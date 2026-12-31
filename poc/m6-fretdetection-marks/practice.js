@@ -12,14 +12,14 @@ function shape(tag, attributes, text) {
 }
 // Equal-tempered fret positions: the twelfth fret halves the string length.
 const edges = Array.from({length: 13}, (_, fret) => 55 + 1300 * (1 - 2 ** (-fret / 12)));
-shape('rect', {x:55,y:55,width:650,height:94,fill:'#593e29',rx:3});
-const highlight = shape('rect', {x:55,y:55,width:0,height:94,fill:'#e6b566',opacity:.7});
+shape('rect', {x:55,y:55,width:650,height:94,fill:'#4b2c20',rx:3});
+const highlight = shape('rect', {x:55,y:55,width:0,height:94,fill:'#ffb545',opacity:.7});
 for (let fret = 0; fret <= 12; fret++) {
   shape('line', {x1:edges[fret],x2:edges[fret],y1:55,y2:149,stroke:fret ? '#b4bdcb' : '#f4e7c5','stroke-width':fret ? 2 : 7});
   if (fret) shape('text', {x:(edges[fret-1]+edges[fret])/2,y:178,fill:'#edf0f5','text-anchor':'middle','font-size':17}, fret);
 }
 for (let string = 0; string < 6; string++) shape('line', {x1:51,x2:709,y1:65+string*15,y2:65+string*15,stroke:'#eadbc1','stroke-width':2.5-string*.3});
-shape('text', {x:18,y:30,fill:'#e6b566','font-size':17}, 'Pestana');
+shape('text', {x:18,y:30,fill:'#ffb545','font-size':17}, 'Pestana');
 shape('text', {x:460,y:30,fill:'#edf0f5','font-size':17}, 'Contagem em direção ao corpo →');
 function render() {
   const done = completed === sequence.length;

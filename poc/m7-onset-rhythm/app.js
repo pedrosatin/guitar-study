@@ -44,7 +44,7 @@ function renderChart() {
   measurement.intervals.forEach((interval, i) => {
     const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
     const height = Math.min(max, interval) / max * 140;
-    Object.entries({x:i * width + 2, y:150 - height, width:Math.max(1, width - 4), height, fill:'#a8b7ca'}).forEach(([key, value]) => rect.setAttribute(key, value));
+    Object.entries({x:i * width + 2, y:150 - height, width:Math.max(1, width - 4), height, fill:'var(--muted)'}).forEach(([key, value]) => rect.setAttribute(key, value));
     $('bars').append(rect);
   });
   $('intervalInfo').textContent = measurement.intervals.length ? `${measurement.intervals.length} intervalos. Mais recente: ${measurement.intervals.at(-1).toFixed(2)} s. Esperado: ${expected.toFixed(2)} s.` : 'Ainda sem intervalos.';
@@ -54,6 +54,7 @@ function renderMeasurement() {
   renderChart();
   const result = measurement.summary(target());
   $('bpm').textContent = result && !stale ? result.bpm : '—';
+  $('bpm').classList.toggle('empty', !result || stale);
   if (mode() === 'guitar') { say('practice-result', 'Sem medição nesta opção. Observe se consegue manter um movimento por número.'); return; }
   if (stale) { say('practice-result', 'Sem batidas recentes. Marque três batidas para medir novamente.'); return; }
   if (!result) { say('practice-result', 'Marque pelo menos três batidas para medir.'); return; }
@@ -87,6 +88,7 @@ function record(time) {
 function finish(completed, message) {
   clearInterval(timer); timer = null;
   phase = completed ? 'done' : 'idle';
+  $('pulse').classList.add('empty');
   $('pulse').textContent = '—';
   say('round-status', message || 'Rodada concluída. Confira o resultado e sua experiência abaixo.');
   $('remaining').textContent = completed ? '30 segundos encerrados.' : 'Ao reiniciar, haverá quatro pulsos de preparação.';
@@ -106,6 +108,7 @@ function tick() {
   if (now >= practiceStart + 30000) { finish(true); return; }
   const period = 60000 / target();
   if (now < practiceStart) {
+    $('pulse').classList.remove('empty');
     $('pulse').textContent = Math.floor((now - roundStart) / period) + 1;
     return;
   }
@@ -113,6 +116,7 @@ function tick() {
     phase = 'practicing'; reset(); controls();
     say('round-status', 'Valendo. Faça uma batida por número.');
   }
+  $('pulse').classList.remove('empty');
   $('pulse').textContent = Math.floor((now - practiceStart) / period) % 4 + 1;
   $('remaining').textContent = `${Math.ceil((practiceStart + 30000 - now) / 1000)} segundos restantes.`;
   if (measurement.last !== null && now / 1000 - measurement.last > 3 && !stale) { stale = true; renderMeasurement(); }

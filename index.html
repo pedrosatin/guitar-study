@@ -3,9 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#101310">
+  <meta name="theme-color" content="#111214">
   <title>Meu estudo de violão</title>
   <link rel="icon" type="image/svg+xml" sizes="any" href="favicon.svg">
+  <link rel="preload" href="shared/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="shared/study.css">
   <script defer src="shared/catalog.js"></script>
   <script defer src="shared/progress.js"></script>
@@ -16,15 +17,15 @@
 <body class="study-app study-home">
   <a class="study-skip" href="#content">Pular para o conteúdo</a>
   <nav class="study-shell study-navigation" aria-label="Módulos de estudo">
-    <a class="study-brand" href="./" aria-label="Violão / Meu estudo"><span class="brand-symbol" aria-hidden="true">v.</span><span>Violão</span></a>
+    <a class="study-brand" href="./" aria-label="Violão / Meu estudo"><img class="brand-symbol" src="favicon.svg" width="40" height="40" alt=""><span>Violão</span></a>
     <button class="study-menu-toggle" type="button" aria-controls="study-navigation-links" aria-expanded="false" disabled>Menu</button>
     <div id="study-navigation-links" class="study-links" hidden></div>
   </nav>
   <main id="content" tabindex="-1" class="study-content">
     <div class="intro"><h1>Um pouco de prática.<br>Um novo som.</h1></div>
     <div class="dashboard">
-      <section class="panel" aria-labelledby="routine-title"><h2 id="routine-title">Pegue o violão e comece</h2><ol class="routine"><li><a href="poc/m4-pitch-detect/">Confira a afinação</a> · 2 min</li><li><a href="poc/m2-chords-diagram/">Pratique dois acordes e a troca entre eles</a> · 5 min</li><li><a href="poc/m3-chordpro-player/">Toque a sequência no metrônomo</a> · 5 min</li><li>Repita o trecho mais difícil e anote o que melhorar · 3 min</li></ol><a class="study-action" href="poc/m8-lesson-curator/">Abrir meu plano de estudo</a></section>
-      <section class="panel" aria-labelledby="today-title"><h2 id="today-title">Sua prática de hoje</h2><p id="today-total">0 de 15 minutos registrados</p><progress id="today-progress" max="15" value="0" aria-label="Progresso da meta diária"></progress><form class="goal-form" id="goal-form"><label for="goal">Meta diária em minutos<input id="goal" type="number" min="5" max="120" step="1" value="15" required></label><button type="submit" class="secondary">Salvar meta</button></form><p id="goal-status" role="status" class="muted"></p><p id="week-total" class="muted">Últimos 7 dias: 0 min em 0 dias de prática.</p></section>
+      <section class="practice-routine" aria-labelledby="routine-title"><h2 id="routine-title">Pegue o violão e comece</h2><ol class="routine" role="list"><li><a href="poc/m4-pitch-detect/">Confira a afinação</a> <span class="routine-time">2 min</span></li><li><a href="poc/m2-chords-diagram/">Pratique dois acordes e a troca entre eles</a> <span class="routine-time">5 min</span></li><li><a href="poc/m3-chordpro-player/">Toque a sequência no metrônomo</a> <span class="routine-time">5 min</span></li><li>Repita o trecho mais difícil e anote o que melhorar <span class="routine-time">3 min</span></li></ol><a class="study-action" href="poc/m8-lesson-curator/">Abrir meu plano de estudo</a></section>
+      <section class="panel daily" aria-labelledby="today-title"><h2 id="today-title">Sua prática de hoje</h2><p id="today-total">0 de 15 minutos registrados</p><progress id="today-progress" max="15" value="0" aria-label="Progresso da meta diária"></progress><form class="goal-form" id="goal-form"><label for="goal">Meta diária em minutos<input id="goal" type="number" min="5" max="120" step="1" value="15" required></label><button type="submit" class="secondary">Salvar meta</button></form><p id="goal-status" role="status" class="muted"></p><p id="week-total" class="muted">Últimos 7 dias: 0 min em 0 dias de prática.</p></section>
     </div>
     <section id="modules" aria-labelledby="modules-title"><h2 id="modules-title">O que você quer estudar?</h2><div id="module-list" class="module-grid">
 {{module-cards}}

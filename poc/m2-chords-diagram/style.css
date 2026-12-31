@@ -20,9 +20,9 @@ section.trainer {
   padding: 0.5rem 0px;
 }
 
-button.playing {
-  border-color: var(--accent);
-
+.study-app button.playing {
+  background: var(--accent);
+  color: var(--study-ink);
 }
 
 label {
@@ -38,8 +38,7 @@ label {
 }
 
 .card {
-  border-top: 1px solid var(--border);
-  padding-block: 1rem;
+  padding-block: 0.5rem 1rem;
 }
 
 .card h3 {
@@ -48,13 +47,13 @@ label {
 
 .chord-layout {
   display: grid;
-  grid-template-columns: 220px 1fr;
+  grid-template-columns: 240px 1fr;
   gap: 1.5rem;
   align-items: start;
 }
 
 .diagram {
-  width: 220px;
+  width: 240px;
   max-width: 100%;
   margin-inline: auto;
 }
@@ -92,7 +91,10 @@ label {
 }
 
 #drill-time {
-  font-size: 2rem;
+  font-size: clamp(2.5rem, 7vw, 4.5rem);
+  font-weight: 750;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
   font-variant-numeric: tabular-nums;
 }
 
@@ -130,26 +132,10 @@ label {
 }
 
 .study-app[data-module="m2"] .chord-layout {
-  grid-template-columns: 200px minmax(0px, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
   gap: 24px;
 }
 
 .study-app[data-module="m2"] .diagram {
-  width: 200px;
-}
-
-@media (min-width: 960px) {
-  .study-app[data-module="m2"] :is(#learn-em, #learn-am) .chord-layout {
-    grid-template-columns: 1fr;
-  }
-
-  .study-app[data-module="m2"] :is(#learn-em, #learn-am) .diagram {
-    margin: 0px;
-  }
-}
-
-@media (max-width: 700px) {
-  .study-app[data-module="m2"] .chord-layout {
-    grid-template-columns: 1fr;
-  }
+  width: 240px;
 }

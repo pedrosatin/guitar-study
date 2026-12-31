@@ -53,10 +53,10 @@ def load_catalog() -> list[dict]:
     return json.loads((ROOT / "shared/catalog.json").read_text(encoding="utf-8"))
 
 
-def render_card(number: int, module: dict) -> str:
+def render_card(module: dict) -> str:
     text = {key: escape(str(value)) for key, value in module.items()}
     return (
-        f'        <article class="module"><span class="module-number">{number:02}</span><div>'
+        f'        <article class="module"><svg class="module-icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="{text["icon"]}"/></svg><div>'
         f'<span class="tag">{text["tag"]}</span><h3><a href="poc/{text["path"]}/">{text["title"]}</a></h3>'
         f'<p>{text["description"]}</p></div></article>'
     )
@@ -68,7 +68,7 @@ def render_index() -> str:
         raise ValueError(f"index.html must contain {CARDS_MARKER} exactly once")
     if not re.search(rf'<div id="module-list"[^>]*>\s*{re.escape(CARDS_MARKER)}\s*</div>', source):
         raise ValueError(f"#module-list must contain only {CARDS_MARKER}")
-    cards = "\n".join(render_card(number, module) for number, module in enumerate(load_catalog(), 1))
+    cards = "\n".join(render_card(module) for module in load_catalog())
     return source.replace(CARDS_MARKER, cards)
 
 

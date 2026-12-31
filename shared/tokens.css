@@ -1,21 +1,44 @@
+@font-face {
+  font-family: "Schibsted Grotesk";
+  src: url('./fonts/schibsted-grotesk-latin-wght-normal.woff2') format('woff2');
+  font-weight: 400 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Schibsted Grotesk";
+  src: url('./fonts/schibsted-grotesk-extra-wght-normal.woff2') format('woff2');
+  font-weight: 400 900;
+  font-display: swap;
+  unicode-range: U+2190, U+2192, U+2194-2199;
+}
+/* Overrides match Schibsted's metrics to Arial's; without them the font swap shifts the page. */
+@font-face {
+  font-family: "Schibsted Fallback";
+  src: local("Arial"), local("Liberation Sans");
+  size-adjust: 104.02%;
+  ascent-override: 93.88%;
+  descent-override: 24.78%;
+  line-gap-override: 0%;
+}
 :root {
   color-scheme: dark;
-  --study-bg: #171916;
-  --study-panel: #20241f;
-  --study-raised: #2a3028;
-  --study-border: #505b4c;
-  --study-control-border: #7b8972;
-  --study-text: #f1f1e9;
-  --study-muted: #b7c0b0;
-  --study-accent: #e8bd78;
-  --study-accent-hover: #f5d299;
-  --study-ink: #211b12;
+  --study-bg: #111214;
+  --study-panel: #1b1d20;
+  --study-raised: #282b30;
+  --study-border: #33373d;
+  --study-control-border: #7c828b;
+  --study-text: #f5f4f1;
+  --study-muted: #b0b4bb;
+  --study-accent: #ffb545;
+  --study-accent-hover: #ffcb7d;
+  --study-ink: #211402;
   --study-ok: #9bd6ac;
   --study-error: #ffb4a8;
-  --study-font: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --study-display: Georgia, "Times New Roman", serif;
-  --study-radius: 12px;
-  --study-control-radius: 6px;
+  --study-font: "Schibsted Grotesk", "Schibsted Fallback", system-ui, sans-serif;
+  --study-radius: 20px;
+  --study-control-radius: 10px;
+  --study-hover: #34383e;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --study-content-width: 1200px;
   --study-sidebar: 232px;
   --space-1: 4px;

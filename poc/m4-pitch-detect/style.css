@@ -18,11 +18,6 @@ select {
   min-width: 0px;
 }
 
-.tuner-console {
-  border-radius: 8px;
-  padding: 1rem;
-}
-
 .detect {
   display: flex;
   align-items: center;
@@ -32,13 +27,16 @@ select {
 }
 
 .note {
-  font-size: clamp(1.5rem, 5vw, 2.5rem);
-  font-weight: 700;
-  line-height: 1.3;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 750;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
 }
 
 .verdict {
-  font-size: 2rem;
+  color: var(--muted);
+  font-size: 3rem;
+  line-height: 1;
 }
 
 .ok {
@@ -57,20 +55,23 @@ select {
   display: flex;
   justify-content: space-between;
   gap: 0.25rem;
-  font-size: 0.8rem;
+  font-size: 0.875rem;
+  margin-bottom: 0.5rem;
   color: var(--muted);
 }
 
 .gauge {
-  background: var(--bg); border: 1px solid var(--border);
+  background:
+    repeating-linear-gradient(90deg, transparent 0 calc(5% - 1px), var(--study-control-border) calc(5% - 1px) 5%) 0 100% / 100% 14px no-repeat,
+    var(--study-raised);
   position: relative;
-  height: 18px;
-  border-radius: 4px;
+  height: 72px;
+  border-radius: 12px;
   overflow: hidden;
 }
 
 .gauge-center {
-  background: var(--muted);
+  background: var(--fg);
   position: absolute;
   inset: 0px auto 0px calc(50% - 1px);
   width: 2px;
@@ -81,7 +82,8 @@ select {
   position: absolute;
   top: 0px;
   bottom: 0px;
-  width: 5px;
+  width: 6px;
+  border-radius: 3px;
   left: 50%;
   transform: translateX(-50%);
 }
@@ -111,7 +113,7 @@ select {
 
 .checked-strings {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
   gap: 0.5rem;
   list-style: none;
   padding: 0px;
@@ -119,5 +121,8 @@ select {
 
 .checked-strings li {
   margin: 0px;
-  padding: 0.5rem;
+  padding: 0.625rem 0.875rem;
+  border-radius: 10px;
+  background: var(--panel);
+  font-size: 0.9375rem;
 }

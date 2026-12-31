@@ -34,22 +34,22 @@
     }
 
     if (chord.baseFret > 1) {
-      parts.push('<text x="' + (padLeft - 8) + '" y="' + (padTop + fretSpacing / 2 + 4) + '" text-anchor="end" fill="#9ca3af" font-size="11" font-family="sans-serif">' + chord.baseFret + '</text>');
+      parts.push('<text x="' + (padLeft - 8) + '" y="' + (padTop + fretSpacing / 2 + 4) + '" text-anchor="end" fill="var(--muted)" font-size="11" font-family="sans-serif">' + chord.baseFret + '</text>');
     }
 
     chord.frets.forEach(function (f, i) {
       var cx = padLeft + i * stringSpacing;
       if (isMuted(f)) {
-        parts.push('<text x="' + cx + '" y="' + (padTop - 10) + '" text-anchor="middle" fill="#facc15" font-size="13" font-weight="700" font-family="sans-serif">X</text>');
+        parts.push('<text x="' + cx + '" y="' + (padTop - 10) + '" text-anchor="middle" fill="var(--muted)" font-size="13" font-weight="700" font-family="sans-serif">X</text>');
       } else if (isOpen(f)) {
-        parts.push('<circle cx="' + cx + '" cy="' + (padTop - 14) + '" r="6" fill="none" stroke="#22c55e" stroke-width="1.6"/>');
+        parts.push('<circle cx="' + cx + '" cy="' + (padTop - 14) + '" r="6" fill="none" stroke="currentColor" stroke-width="1.6"/>');
       } else {
         var fretAbs = Number(f) - (chord.baseFret - 1);
         var cy = padTop + (fretAbs - 0.5) * fretSpacing;
-        parts.push('<circle cx="' + cx + '" cy="' + cy + '" r="9" fill="#22c55e"/>');
+        parts.push('<circle cx="' + cx + '" cy="' + cy + '" r="9" fill="var(--accent)"/>');
         var fing = chord.fingers[i];
         if (fing !== undefined && fing !== "x" && fing !== 0 && fing !== "0") {
-          parts.push('<text x="' + cx + '" y="' + (cy + 4) + '" text-anchor="middle" fill="#0b0e14" font-size="11" font-weight="700" font-family="sans-serif">' + fing + '</text>');
+          parts.push('<text x="' + cx + '" y="' + (cy + 4) + '" text-anchor="middle" fill="var(--study-ink)" font-size="11" font-weight="700" font-family="sans-serif">' + fing + '</text>');
         }
       }
     });
@@ -62,7 +62,7 @@
       var cy = padTop + (fretAbs - 0.5) * fretSpacing;
       var x1 = padLeft + from * stringSpacing;
       var x2 = padLeft + to * stringSpacing;
-      parts.push('<rect x="' + (x1 - 9) + '" y="' + (cy - 7) + '" width="' + (x2 - x1 + 18) + '" height="14" rx="4" fill="#22c55e"/>');
+      parts.push('<rect x="' + (x1 - 9) + '" y="' + (cy - 7) + '" width="' + (x2 - x1 + 18) + '" height="14" rx="4" fill="var(--accent)"/>');
     });
 
     parts.push('</svg>');

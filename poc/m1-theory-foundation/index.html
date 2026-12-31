@@ -13,12 +13,13 @@
 <script defer src="../../shared/navigation.js"></script>
 <script defer src="../../shared/practice-log.js"></script>
 <script defer src="../../shared/shell.js"></script>
-<link rel="stylesheet" href="../../shared/study.css">
+<link rel="preload" href="../../shared/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../shared/study.css">
 </head>
 <body class="study-app study-module" data-module="m1">
   <a class="study-skip" href="#study-content">Pular para o exercício</a>
   <nav class="study-shell study-navigation" aria-label="Módulos de estudo">
-    <a class="study-brand" href="../../" aria-label="Violão / Meu estudo"><span class="brand-symbol" aria-hidden="true">v.</span><span>Violão</span></a>
+    <a class="study-brand" href="../../" aria-label="Violão / Meu estudo"><img class="brand-symbol" src="../../favicon.svg" width="40" height="40" alt=""><span>Violão</span></a>
     <button class="study-menu-toggle" type="button" aria-controls="study-navigation-links" aria-expanded="false" disabled>Menu</button>
     <div id="study-navigation-links" class="study-links" hidden></div>
   </nav>
@@ -27,7 +28,7 @@
     <h1>Seu primeiro som no violão</h1>
     <p>Fundamentos · Reserve cerca de 10 minutos e avance no seu ritmo.</p>
   </header>
-    <section class="lesson-intro study-half" aria-labelledby="lesson-title">
+    <section class="lesson-intro" aria-labelledby="lesson-title">
       <h2 id="lesson-title">Hoje você vai tocar uma corda e mudar o som dela</h2>
       <p>Separe um violão de seis cordas e um lugar para sentar. Você vai localizar a corda mais fina, tocá-la solta e depois pressioná-la na primeira casa.</p>
       <p>Sem violão agora? Explore o desenho, ouça as referências e responda à revisão. Deixe a prática no instrumento para depois.</p>
@@ -36,7 +37,7 @@
       </nav>
     </section>
 
-    <section id="sec-06" aria-label="Preparação" class="study-half">
+    <section id="sec-06" aria-label="Preparação">
       <h2>1. Prepare-se para tocar</h2>
       <p class="objetivo">Sente-se com o violão e deixe as duas mãos livres para tocar.</p>
       <ul class="itens">
@@ -109,11 +110,11 @@
         <title id="fret-title">Onde colocar o dedo na primeira casa</title>
         <desc id="fret-desc">A cabeça fica à esquerda e o corpo à direita. Coloque o dedo na corda dentro da primeira casa, perto do primeiro traste, sem ficar sobre o metal.</desc>
         <text x="20" y="22">Cabeça ←</text><text x="460" y="22">→ Corpo</text>
-        <rect x="80" y="50" width="440" height="65" rx="4" fill="#674326"/>
+        <rect x="80" y="50" width="440" height="65" rx="4" fill="#4b2c20"/>
         <rect x="80" y="48" width="9" height="69" fill="#efe0b8"/>
         <path d="M240 50v65M380 50v65M510 50v65" stroke="#c8c8bd" stroke-width="5"/>
         <path d="M80 83H520" stroke="#f1deac" stroke-width="2"/>
-        <circle cx="218" cy="83" r="14" fill="#f5a623" stroke="#0b0e14" stroke-width="3"/>
+        <circle cx="218" cy="83" r="14" fill="#ffb545" stroke="#0b0e14" stroke-width="3"/>
         <text x="115" y="43">1ª casa</text><text x="277" y="43">2ª casa</text>
         <path d="M84 119v16M218 101v50M243 117l40 18" stroke="#9aa3b2" fill="none"/>
         <text x="40" y="154">Pestana</text><text x="187" y="170">Dedo</text><text x="282" y="151">1º traste</text>

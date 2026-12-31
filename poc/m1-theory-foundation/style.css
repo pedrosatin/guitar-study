@@ -12,7 +12,7 @@ ul.itens {
 }
 
 ul.itens li {
-  border-bottom: 1px dashed var(--border);
+  border-bottom: 1px solid var(--border);
   padding: 0.5rem 0px;
 }
 
@@ -51,11 +51,11 @@ ul.itens li .descricao {
 }
 
 .diagram-controls button {
-  background: var(--hover); border: 1px solid var(--border);
   font: inherit;
-  padding: 0.5rem 0.75rem;
+  font-weight: 600;
+  padding: 0.5rem 1rem;
   min-height: 44px;
-  border-radius: 6px;
+  border-radius: 22px;
   color: var(--fg);
   cursor: pointer;
 }
@@ -70,13 +70,13 @@ ul.itens li .descricao {
 }
 
 .diagram-tip {
-  background: var(--hover); border: 1px solid var(--border);
+  background: var(--panel);
   position: relative;
   min-height: 2.5rem;
   margin-top: 0.5rem;
-  padding: 0.5rem 0.75rem;
-  border-radius: 6px;
-  font-size: 0.9rem;
+  padding: 1rem 1.25rem;
+  border-radius: 12px;
+  font-size: 1rem;
   color: var(--fg);
 }
 
@@ -99,8 +99,8 @@ ul.itens li .descricao {
 .cordas-table th, .cordas-table td {
   border-bottom: 1px solid var(--border);
   text-align: left;
-  padding: 0.4rem 0.5rem;
-  font-size: 0.9rem;
+  padding: 0.6rem 0.5rem;
+  font-size: 1rem;
 }
 
 .cordas-table th {
@@ -109,26 +109,12 @@ ul.itens li .descricao {
 }
 
 .cordas-table button {
-  background: var(--accent); border: none;
-  color: rgb(26, 18, 9);
-  border-width: medium;
-  border-style: none;
-  border-color: currentcolor;
-  border-image: none;
-  padding: 0.25rem 0.6rem;
-  border-radius: 4px;
-  font-weight: 700;
-  cursor: pointer;
-  font-size: 0.85rem;
-  font-family: inherit;
+  padding: 0.25rem 1rem;
 }
 
-.cordas-table button:active {
-  transform: translateY(1px);
-}
-
-.cordas-table button.playing {
-  background: rgb(255, 207, 107);
+.study-app .cordas-table button.playing {
+  background: var(--accent);
+  color: var(--study-ink);
 }
 
 @media (max-width: 360px) {
@@ -193,9 +179,9 @@ ul.itens li .descricao {
   accent-color: var(--accent);
 }
 
-.diagram-controls button[aria-pressed="true"] {
-  border-color: var(--accent);
-  background: rgb(67, 50, 26);
+.study-app .diagram-controls button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--study-ink);
 }
 
 .part.selected {
@@ -225,7 +211,7 @@ ul.itens li .descricao {
 }
 
 .diagram-tip {
-  min-block-size: calc(5lh + 1rem + 2px);
+  min-block-size: calc(5lh + 2rem);
 }
 
 #audio-status {
@@ -234,7 +220,7 @@ ul.itens li .descricao {
 
 @media (min-width: 700px) {
   .diagram-tip {
-    min-block-size: calc(2lh + 1rem + 2px);
+    min-block-size: calc(2lh + 2rem);
   }
 
   #audio-status {

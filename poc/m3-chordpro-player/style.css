@@ -13,7 +13,6 @@ select:disabled, input:disabled {
 }
 
 #play-btn {
-  color: var(--bg);
   font-weight: 700;
 }
 
@@ -29,8 +28,6 @@ select, textarea {
 }
 
 .practice-console {
-  border-radius: 8px;
-  padding: 1rem;
   margin: 1rem 0px;
 }
 
@@ -56,8 +53,10 @@ select, textarea {
 
 .chord-cues strong {
   display: block;
-  font-size: clamp(1.5rem, 5vw, 2.5rem);
-  line-height: 1.2;
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: 750;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
   overflow-wrap: anywhere;
 }
 
@@ -77,18 +76,19 @@ select, textarea {
 }
 
 .beat-dot {
-  border: 1px solid var(--border);
+  background: var(--study-raised);
   display: grid;
   place-items: center;
-  width: 40px;
-  height: 40px;
+  width: 52px;
+  height: 52px;
+  font-size: 1.125rem;
   border-radius: 50%;
   font-weight: 700;
 }
 
 .beat-dot.on {
-  background: var(--accent); border: 3px solid var(--text);
-  color: var(--bg);
+  background: var(--accent);
+  color: var(--study-ink);
 }
 
 .controls {
@@ -132,16 +132,16 @@ code {
 }
 
 .word {
-  border: 1px solid var(--border);
-  padding: 0.5rem;
-  border-radius: 4px;
+  background: var(--study-raised);
+  border: 2px solid transparent;
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
   overflow-wrap: anywhere;
   min-width: 0px;
 }
 
 .word.active {
-  border: 2px solid var(--accent);
-
+  border-color: var(--accent);
 }
 
 .chord {

@@ -12,12 +12,13 @@
 <script defer src="../../shared/navigation.js"></script>
 <script defer src="../../shared/practice-log.js"></script>
 <script defer src="../../shared/shell.js"></script>
-<link rel="stylesheet" href="../../shared/study.css">
+<link rel="preload" href="../../shared/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../shared/study.css">
 </head>
 <body class="study-app study-module" data-module="m4">
   <a class="study-skip" href="#study-content">Pular para o exercício</a>
   <nav class="study-shell study-navigation" aria-label="Módulos de estudo">
-    <a class="study-brand" href="../../" aria-label="Violão / Meu estudo"><span class="brand-symbol" aria-hidden="true">v.</span><span>Violão</span></a>
+    <a class="study-brand" href="../../" aria-label="Violão / Meu estudo"><img class="brand-symbol" src="../../favicon.svg" width="40" height="40" alt=""><span>Violão</span></a>
     <button class="study-menu-toggle" type="button" aria-controls="study-navigation-links" aria-expanded="false" disabled>Menu</button>
     <div id="study-navigation-links" class="study-links" hidden></div>
   </nav>
@@ -43,7 +44,7 @@
 <p>O sentido de giro depende de como a corda foi instalada. Gire muito pouco, toque novamente e veja se o indicador se aproxima do centro. Se ele se afastar, desfaça esse pequeno giro e tente o outro sentido.</p>
 <p>Se aparecer "Confira a corda", confira a seleção e a tarraxa antes de girar mais. Se a corda estiver muito tensa, a tarraxa resistir ou você não souber qual girar, pare e peça ajuda a alguém que saiba afinar.</p>
 </section>
-<section id="tuner" aria-labelledby="tuner-title" class="study-half">
+<section id="tuner" aria-labelledby="tuner-title">
 <h2 id="tuner-title">3. Confira as seis cordas</h2>
 <div class="tuner-console">
 <label for="target">Corda que você vai tocar</label>
@@ -79,7 +80,7 @@
 <p id="targetLabel"></p><p id="centsLabel">Desvio: sem leitura</p><p id="meta">Sem leitura.</p>
 </details>
 </section>
-<section aria-labelledby="help-title" class="study-half">
+<section aria-labelledby="help-title">
 <h2 id="help-title">Se a leitura não ajudar</h2>
 <details><summary>Não aparece uma nota ou ela fica pulando</summary><p>Procure um lugar silencioso, aproxime o microfone do violão e toque só a corda escolhida, sem força excessiva. Abafe as outras cordas. Espere o início mais forte do som passar. Quando o som sumir, toque novamente.</p><p>Se a leitura continuar instável, confira com outro afinador ou peça ajuda. Não continue girando a tarraxa com base numa leitura que pula.</p></details>
 <details><summary>Não consigo ligar o microfone</summary><p>Use o controle de permissões ao lado do endereço para permitir o microfone neste site. Confira se há um microfone conectado e se outro aplicativo está usando o dispositivo. Depois tente ligar novamente.</p><p>O acesso funciona em HTTPS ou no endereço localhost usado para estudar neste computador. Sem microfone, você pode seguir a aula com um afinador externo.</p></details>

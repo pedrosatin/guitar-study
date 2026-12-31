@@ -6,7 +6,7 @@
 .clip-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 [data-module=m9] audio, [data-module=m9] progress { display: block; width: 100%; margin: 16px 0; }
 [data-module=m9] progress { accent-color: var(--study-accent); }
-[data-module=m9] pre { padding: 20px; background: var(--study-bg); border: 1px solid var(--study-border); border-radius: 8px; overflow-x: auto; font: 14px/1.8 monospace; white-space: pre; }
+[data-module=m9] pre { padding: 20px; background: var(--study-panel); border-radius: 16px; overflow-x: auto; font: 14px/1.8 monospace; white-space: pre; }
 .table-scroll { overflow-x: auto; }
 [data-module=m9] table { width: 100%; border-collapse: collapse; text-align: left; }
 [data-module=m9] td, [data-module=m9] th { padding: 12px 8px; border-bottom: 1px solid var(--study-border); white-space: nowrap; }

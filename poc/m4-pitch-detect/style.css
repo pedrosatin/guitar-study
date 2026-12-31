@@ -113,13 +113,13 @@ select {
 
 .checked-strings {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr));
   gap: 0.5rem;
   list-style: none;
   padding: 0px;
 }
 
-.checked-strings li {
+.study-app .checked-strings li {
   margin: 0px;
   padding: 0.625rem 0.875rem;
   border-radius: 10px;

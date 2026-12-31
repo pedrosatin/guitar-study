@@ -132,26 +132,10 @@ label {
 }
 
 .study-app[data-module="m2"] .chord-layout {
-  grid-template-columns: 240px minmax(0px, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
   gap: 24px;
 }
 
 .study-app[data-module="m2"] .diagram {
   width: 240px;
-}
-
-@media (min-width: 960px) and (max-width: 1399px) {
-  .study-app[data-module="m2"] :is(#learn-em, #learn-am) .chord-layout {
-    grid-template-columns: 1fr;
-  }
-
-  .study-app[data-module="m2"] :is(#learn-em, #learn-am) .diagram {
-    margin: 0px;
-  }
-}
-
-@media (max-width: 700px) {
-  .study-app[data-module="m2"] .chord-layout {
-    grid-template-columns: 1fr;
-  }
 }

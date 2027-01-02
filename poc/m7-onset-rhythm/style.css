@@ -41,19 +41,56 @@ input[type="checkbox"] {
   min-height: 130px;
 }
 
+.pulse-row > div {
+  min-width: 0;
+  flex: 1;
+}
+
 #pulse {
   font-size: 6.5rem;
   font-weight: 750;
   letter-spacing: -0.04em;
   line-height: 1;
-  min-width: 1.2em;
+  width: 6.5rem;
+  height: 8.25rem;
+  flex: none;
+  display: inline-grid;
+  place-items: center;
   text-align: center;
   font-variant-numeric: tabular-nums;
   color: var(--accent);
 }
 
+#round-status {
+  min-block-size: 4lh;
+}
+
 #remaining {
   color: var(--muted);
+  min-block-size: 3lh;
+  font-variant-numeric: tabular-nums;
+}
+
+#visual-toggle {
+  min-width: min(14rem, 100%);
+}
+
+#target-value {
+  display: inline-block;
+  min-width: 3ch;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#sensVal, #gateVal, #intervalInfo {
+  font-variant-numeric: tabular-nums;
+}
+
+#onsetCount {
+  display: inline-block;
+  min-width: 2ch;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
 }
 
 #tap {
@@ -70,6 +107,12 @@ input[type="checkbox"] {
   font-weight: 750;
   letter-spacing: -0.03em;
   line-height: 1.1;
+  width: 8.75rem;
+  min-height: 5.2rem;
+  flex: none;
+  display: inline-grid;
+  place-items: center end;
+  text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
@@ -98,7 +141,24 @@ input[type="checkbox"] {
 }
 
 .reading > div {
-  min-height: 5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 5.2rem;
+}
+
+#practice-result {
+  min-block-size: 4lh;
+}
+
+@media (min-width: 700px) {
+  #round-status, #remaining {
+    min-block-size: 2lh;
+  }
+
+  #practice-result {
+    min-block-size: 3lh;
+  }
 }
 
 :is(#bpm, #pulse).empty {

@@ -14,6 +14,7 @@ select:disabled, input:disabled {
 
 #play-btn {
   font-weight: 700;
+  min-width: min(11.5rem, 100%);
 }
 
 label {
@@ -33,7 +34,14 @@ select, textarea {
 
 #playback-status {
   margin: 0px 0px 0.75rem;
-  min-height: 1.6em;
+  min-block-size: 3lh;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (min-width: 700px) {
+  #playback-status {
+    min-block-size: 2lh;
+  }
 }
 
 .chord-cues {
@@ -65,7 +73,12 @@ select, textarea {
 }
 
 #beat-instruction {
-  min-height: 1.6em;
+  min-block-size: 2lh;
+  font-variant-numeric: tabular-nums;
+}
+
+#exercise-help {
+  font-variant-numeric: tabular-nums;
 }
 
 .beats {
@@ -84,6 +97,7 @@ select, textarea {
   font-size: 1.125rem;
   border-radius: 50%;
   font-weight: 700;
+  font-variant-numeric: tabular-nums;
 }
 
 .beat-dot.on {
@@ -99,6 +113,13 @@ select, textarea {
 
 .tempo-control {
   margin: 1rem 0px;
+}
+
+#bpm-value {
+  display: inline-block;
+  min-width: 3ch;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
 }
 
 input[type="range"] {

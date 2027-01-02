@@ -32,10 +32,10 @@ function clear(){
   $('map-status').textContent='Nenhuma referência marcada.';updateMarkControls();draw();
 }
 const camera=createCamera({video,startButton:$('start'),stopButton:$('stop'),status:$('status'),onStart(){
-  $('stage').hidden=false;canvas.width=video.videoWidth;canvas.height=video.videoHeight;$('stage').style.aspectRatio=`${canvas.width}/${canvas.height}`;
+  $('stage').hidden=false;canvas.width=video.videoWidth;canvas.height=video.videoHeight;$('stage').style.aspectRatio=`${canvas.width}/${canvas.height}`;$('stage').classList.toggle('media-stage--portrait',canvas.width*3<canvas.height*4);
   ['calibrate','clear','suggest','tracking'].forEach(id=>$(id).disabled=false);clear();tracking();
 },onStop(){
-  $('stage').hidden=true;closeModel();clear();
+  $('stage').hidden=true;$('stage').classList.remove('media-stage--portrait');closeModel();clear();
   ['calibrate','clear','suggest','tracking','undo-mark','cancel-mark'].forEach(id=>$(id).disabled=true);
   $('tracking').checked=false;setTrackingStatus('Estimativa do indicador desligada.');
 },onFrame(time){

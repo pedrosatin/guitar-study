@@ -13,8 +13,8 @@ async function enableTracking(){
   catch { if(token !== modelGeneration)return; $('tracking').checked = false; $('tracking-status').textContent = 'Pontos indisponíveis. O espelho continua funcionando. Marque a opção para tentar novamente.'; }
 }
 const camera = createCamera({video,startButton:$('start'),stopButton:$('stop'),status:$('status'),onStart(){
-  $('stage').hidden=false;canvas.width=video.videoWidth;canvas.height=video.videoHeight;$('stage').style.aspectRatio=`${canvas.width}/${canvas.height}`;enableTracking();
-},onStop(){$('stage').hidden=true;clearModel();$('tracking-status').textContent='Câmera desligada';},onFrame(time){
+  $('stage').hidden=false;canvas.width=video.videoWidth;canvas.height=video.videoHeight;$('stage').style.aspectRatio=`${canvas.width}/${canvas.height}`;$('stage').classList.toggle('media-stage--portrait',canvas.width*3<canvas.height*4);enableTracking();
+},onStop(){$('stage').hidden=true;$('stage').classList.remove('media-stage--portrait');clearModel();$('tracking-status').textContent='Câmera desligada';},onFrame(time){
   if(!model)return;
   let result;
   try {result=model.detectForVideo(video,time);} catch {clearModel();$('tracking').checked=false;$('tracking-status').textContent='Rastreamento interrompido. Marque a opção para tentar novamente.';return;}

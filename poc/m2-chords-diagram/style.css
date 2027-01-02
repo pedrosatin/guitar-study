@@ -98,6 +98,10 @@ label {
   font-variant-numeric: tabular-nums;
 }
 
+#drill-status {
+  min-block-size: 2lh;
+}
+
 #drill-preview {
   display: grid;
   grid-template-columns: repeat(2, minmax(0px, 1fr));
@@ -128,6 +132,14 @@ label {
 
   .diagram {
     margin-bottom: 1rem;
+  }
+
+  #drill-time {
+    min-block-size: 2lh;
+  }
+
+  #drill-status {
+    min-block-size: 3lh;
   }
 }
 

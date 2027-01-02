@@ -4,6 +4,9 @@
 .diagram-scroll { overflow-x: auto; border-radius: 16px; background: var(--panel); margin-block: 8px 20px; }
 #fretboard { display: block; width: 100%; min-width: 680px; }
 #practice-hint { padding: 8px 16px; margin: 16px 0; }
+#hint { min-width: min(17rem, 100%); }
+#hue-value { display: inline-block; min-width: 4ch; text-align: right; font-variant-numeric: tabular-nums; }
+#practice-status, #map-status, #status { font-variant-numeric: tabular-nums; }
 .practice-panel .controls { margin-top: 12px; }
 .study-module main.study-content > section:not(.study-half) > :is(.camera-workspace, .diagram-scroll) { grid-column: 1 / -1; }
 .camera-workspace { display: grid; gap: 24px; align-items: start; }

@@ -31,6 +31,19 @@ select {
   font-weight: 750;
   letter-spacing: -0.03em;
   line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+
+#centsLabel, #meta, #targetLabel, #progress {
+  font-variant-numeric: tabular-nums;
+}
+
+#start {
+  min-width: min(13.5rem, 100%);
+}
+
+#string-help {
+  min-block-size: 3lh;
 }
 
 .verdict {
@@ -105,6 +118,13 @@ select {
 
 #status {
   color: var(--muted);
+  min-block-size: 3lh;
+}
+
+@media (min-width: 700px) {
+  #string-help, #status {
+    min-block-size: 2lh;
+  }
 }
 
 #status.error {

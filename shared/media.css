@@ -1,5 +1,28 @@
 /* Preserve video aspect ratio: pointer coordinates use the whole canvas rectangle. */
+.media-stage-slot {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  margin: 16px 0;
+  border-radius: 16px;
+  outline: 1px dashed var(--study-border);
+  outline-offset: -1px;
+  background: var(--console-bg, var(--study-panel));
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.media-stage-slot:has(> .media-stage[hidden])::before {
+  content: "Câmera desligada";
+  color: var(--study-muted);
+  font-size: 0.9375rem;
+}
+.media-stage-slot:has(> .media-stage:not([hidden])) {
+  outline-color: transparent;
+  background: #050808;
+}
 .media-stage { position: relative; width: 100%; aspect-ratio: 4 / 3; background: #050808; overflow: hidden; margin: 16px 0; border-radius: 16px; }
+.media-stage-slot > .media-stage { margin: 0; width: 100%; height: auto; max-width: 100%; max-height: 100%; border-radius: 0; }
+.media-stage-slot > .media-stage.media-stage--portrait { width: auto; height: 100%; }
 .media-stage > video, .media-stage > canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
 .media-stage > video { transform: scaleX(-1); }
 .media-stage--mirror > canvas { transform: scaleX(-1); pointer-events: none; }
